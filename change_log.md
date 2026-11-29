@@ -1,3 +1,10 @@
+## 2026-11-28 — Replace coverage/route map with “Where we test” route map
+
+- Replaced `site/assets/img/coverage-map-v2.png` and `coverage-map-v2.webp` with the Nov 8, 2026 “NorCal CARB Mobile · Where we test” route map (2160×2700; 224 tested jobs · 84 ZIP codes; OUR ROUTES legend; Bay Area · Sacramento · Valley inset).
+- CSS: hero and areas coverage panel use `height: auto`, `object-fit: contain`, and the map’s 2160/2700 aspect ratio so the new portrait map is not stretched or cropped. Contact map frame no longer uses the old Bay Area zoom crop.
+- `site/areas.html` and `site/contact.html` width/height/alt updated for the new map. The Stockton card thumbnail keeps the previous `coverage-map.png` so a 168px `object-fit: cover` strip does not crop the new map. `site/index.html` is unchanged (hash-locked); CSS handles the hero aspect ratio.
+- `config/site-template-lock.json` version `2026-11-28.1`; refreshed sha256 for `site/assets/styles.css` and `site/assets/img/coverage-map-v2.png`. Homepage HTML hash unchanged.
+
 # Change log — NorCal CARB Mobile agent runs
 
 Agents append timestamped entries below.
