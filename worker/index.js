@@ -21,6 +21,7 @@ import { EmailMessage } from 'cloudflare:email';
 import { LEGACY_BLOG_SLUGS, LEGACY_BLOG_FALLBACKS } from './blog-redirects.js';
 import { handleContact } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
+import { handleVinCheck } from './vin-check.js';
 
 const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=16019693078134296096';
 // Final Google Maps URL for the /reviews redirects, so the browser skips Google's own 302 hop.
@@ -440,6 +441,9 @@ export default {
     if (url.pathname === '/api/contact') {
       if (request.method === 'POST') return handleContact(request, env, EmailMessage);
       return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+    }
+    if (url.pathname === '/api/vin-check') {
+      return handleVinCheck(request);
     }
     // Old Squarespace URLs, legacy blog paths, and canonical-path normalization
     // (.html, /index.html, trailing slash). All 301s, one hop, before assets.
