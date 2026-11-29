@@ -23,6 +23,8 @@ import { handleContact } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
 
 const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=16019693078134296096';
+// Final Google Maps URL for the /reviews redirects, so the browser skips Google's own 302 hop.
+const GOOGLE_REVIEWS_REDIRECT = 'https://www.google.com/maps?cid=16019693078134296096';
 
 const LOGO_URL = 'https://norcalcarbmobile.com/assets/img/ncm-logo.png';
 const OG_IMAGE_URL = 'https://norcalcarbmobile.com/assets/img/norcal-carb-mobile-logo-web-512x512.png';
@@ -181,9 +183,9 @@ function schemaTag(pageUrl) {
  */
 const REDIRECTS = {
   // → external Google Business Profile / reviews
-  '/reviews': GOOGLE_REVIEWS_URL,
-  '/google': GOOGLE_REVIEWS_URL,
-  '/leave-review': GOOGLE_REVIEWS_URL,
+  '/reviews': GOOGLE_REVIEWS_REDIRECT,
+  '/google': GOOGLE_REVIEWS_REDIRECT,
+  '/leave-review': GOOGLE_REVIEWS_REDIRECT,
 
   // → homepage
   '/carb-services': '/',
