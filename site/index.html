@@ -50,6 +50,7 @@
       <a class="navlink" href="/pricing">Pricing</a>
       <a class="navlink" href="/areas">Areas</a>
       <a class="navlink" href="/faq">FAQ</a>
+      <a class="navlink" href="/check">Check VIN</a>
       <a class="navlink" href="/blog">Blog</a>
       <a class="navlink" href="/contact">Contact</a>
       <a class="navlink" href="https://ncm-apparel.fsu9913.chatgpt.site/shop.html">Shop</a>
@@ -65,8 +66,9 @@
 
 <main id="main">
 
+  <div class="home-stack">
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div class="hero-copy">
       <p class="hero-kicker" style="margin:0 0 4px;font-weight:700">Rain, sleet, or snow, we come to you</p>
       <p class="hero-kicker" style="margin:0 0 12px"><a href="https://maps.google.com/?cid=16019693078134296096" target="_blank" rel="noreferrer">★★★★★ Google 5-star, 34 reviews</a></p>
@@ -77,22 +79,16 @@
         <a class="btn btn-ghost btn-lg" href="/contact">Request a callback</a>
         <a class="btn btn-ghost btn-lg" href="/pricing">See pricing</a>
       </div>
-      </div>
-      <div class="hero-map">
-          <a href="/areas" aria-label="Explore Northern California service areas"><picture><source srcset="/assets/img/coverage-map-v2.webp" type="image/webp"><img src="/assets/img/coverage-map-v2.png" width="1126" height="1200" alt="NorCal CARB Mobile coverage — Northern California, from Redding to San Jose" loading="eager" decoding="async" fetchpriority="high"></picture></a>
-          <p class="center" style="margin:12px 0 8px"><a href="/areas"><strong>Explore real field routes →</strong></a></p>
-          <div class="route-chips" aria-label="Where we test"><span>Chico</span><span>Wine Country</span><span>Sonora</span><span>Porterville</span><span>San Diego County</span></div>
+      <p class="hero-price-strip" aria-label="Published rates"><span>OBD $75</span><span>OVI $199</span></p>
+      <form class="vin-widget" action="/check" method="get">
+        <h2>Free CARB VIN Compliance Check</h2>
+        <p>Look up live CTC-VIS status, then book a mobile test if you are due.</p>
+        <div class="vin-widget-row">
+          <label class="skip" for="home-vin">VIN</label>
+          <input id="home-vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" minlength="17" spellcheck="false" placeholder="17-character VIN" aria-label="17-character VIN" required>
+          <button class="btn btn-primary" type="submit">Check VIN</button>
         </div>
-    </div>
-  </section>
-
-  <section class="soft" id="carb-life" aria-labelledby="carb-life-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">CARB-LIFE</p>
-        <h2 id="carb-life-heading">See us in the field</h2>
-        <p>A short from the yard — trucks, the test, and the road. This is NorCal work. The official CARB 5-day pass how-to stays in its own section.</p>
-        <p><a href="/videos">Watch our field videos</a></p>
+      </form>
       </div>
     </div>
   </section>
@@ -132,6 +128,29 @@
       <p class="center" style="margin-top:22px;color:var(--muted)">Fleet of 3 or more trucks? Call for fleet rates: <a href="tel:+19168904427">(916) 890-4427</a>.</p>
       <p class="center" style="margin-top:10px;color:var(--muted);font-size:.92rem">San Diego County: call (916) 890-4427 for pricing</p>
       <p class="center" style="margin-top:8px;color:var(--muted);font-size:.85rem;font-style:italic">Pricing is always subject to change due to matters out of our control.</p>
+    </div>
+  </section>
+
+  <section class="hero-map-band" id="where-we-test" aria-labelledby="where-we-test-heading">
+    <div class="wrap">
+      <div class="hero-map">
+          <h2 id="where-we-test-heading" class="skip">Where we test</h2>
+          <a href="/areas" aria-label="Explore Northern California service areas"><picture><source srcset="/assets/img/coverage-map-v2.webp" type="image/webp"><img src="/assets/img/coverage-map-v2.png" width="1126" height="1200" alt="NorCal CARB Mobile coverage — Northern California, from Redding to San Jose" loading="eager" decoding="async" fetchpriority="high"></picture></a>
+          <p class="center" style="margin:12px 0 8px"><a href="/areas"><strong>Explore real field routes →</strong></a></p>
+          <div class="route-chips" aria-label="Where we test"><span>Chico</span><span>Wine Country</span><span>Sonora</span><span>Porterville</span><span>San Diego County</span></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="soft" id="carb-life" aria-labelledby="carb-life-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">CARB-LIFE</p>
+        <h2 id="carb-life-heading">See us in the field</h2>
+        <p>A short from the yard — trucks, the test, and the road. This is NorCal work. The official CARB 5-day pass how-to stays in its own section.</p>
+        <p><a href="/videos">Watch our field videos</a></p>
+      </div>
     </div>
   </section>
 
@@ -246,7 +265,7 @@
         <h4>Areas &amp; Reviews</h4>
         <p class="muted">Northern California · Sacramento, Stockton, Bay Area</p>
         <p><a href="/reviews">Google Business Profile</a></p>
-        <p><a href="/blog">Blog portal</a> · <a href="/for-clients">Share with fleet</a> · <a href="/#five-day-pass">CARB 5-day pass</a></p>
+        <p><a href="/blog">Blog portal</a> · <a href="/check">Check VIN</a> · <a href="/for-clients">Share with fleet</a> · <a href="/#five-day-pass">CARB 5-day pass</a></p>
       </div>
     </div>
     <p class="center" style="margin:0 0 16px;color:rgba(255,255,255,.55);font-size:.82rem;font-style:italic">Pricing subject to change.</p>
@@ -261,7 +280,7 @@
     <p class="center muted" style="margin:0 0 14px">Owned and operated by NorCal CARB Mobile LLC · CARB tester ID IF530523</p>
     <div class="foot-bottom">
       <span>&copy; 2026 NorCal CARB Mobile LLC — CARB Clean Truck Check J1667</span>
-      <span><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/pricing">Pricing</a> · <a href="/areas">Areas</a> · <a href="/faq">FAQ</a> · <a href="/blog">Blog</a> · <a href="/contact">Contact</a> · <a href="https://ncm-apparel.fsu9913.chatgpt.site/shop.html">Shop</a> · <a href="/testing-terms">Privacy Policy</a> · <a href="/testing-terms">Terms</a></span>
+      <span><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/pricing">Pricing</a> · <a href="/areas">Areas</a> · <a href="/faq">FAQ</a> · <a href="/check">Check VIN</a> · <a href="/blog">Blog</a> · <a href="/contact">Contact</a> · <a href="https://ncm-apparel.fsu9913.chatgpt.site/shop.html">Shop</a> · <a href="/testing-terms">Privacy Policy</a> · <a href="/testing-terms">Terms</a></span>
     </div>
   </div>
 </footer>
