@@ -248,6 +248,8 @@ assert(pricingAt > -1 && mapAt > pricingAt, 'homepage pricing appears before the
 assert(homepage.includes('Free CARB VIN Compliance Check'), 'homepage has VIN widget');
 assert(homepage.includes('action="/check"'), 'homepage VIN form posts to /check');
 assert(homepage.includes('href="/check"'), 'homepage links /check');
+assert(homepage.includes('/assets/styles.css?v=20261129-check'), 'homepage CSS query busts immutable cache');
+assert(checkPage.includes('/assets/styles.css?v=20261129-check'), 'check page CSS query busts immutable cache');
 assert(!/Bryan|Gillis/i.test(homepage), 'homepage has no owner name');
 assert(homepage.includes('(916) 890-4427'), 'homepage phone is 916');
 assert(css.includes('aspect-ratio: 2160 / 2700'), 'map aspect-ratio preserved');

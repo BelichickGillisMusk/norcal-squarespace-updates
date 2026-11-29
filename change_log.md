@@ -5,7 +5,8 @@
 - Homepage document order is now headline / Call & Book / OBD $75 · OVI $199 / VIN widget / pricing cards, then the “Where we test” route map. Desktop keeps copy beside the map via `.home-stack` grid. Map CSS still uses `aspect-ratio: 2160/2700`, `height: auto`, `object-fit: contain`.
 - New public tool at `/check` (`site/check.html`). Worker `GET /api/vin-check?vin=` looks up CARB CTC-VIS, parses Vehicle Compliance Status, rate-limits per IP, and caches successful lookups for 5 minutes. `/check.html` still 301s to `/check`. Sitemap loc added.
 - Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199 · Motorhome $99/$229. Testers submit results; CARB issues compliance certificates.
-- `config/site-template-lock.json` version `2026-11-29.1`; refreshed sha256 for `site/index.html` and `site/assets/styles.css`.
+- Homepage and `/check` stylesheet URLs are `/assets/styles.css?v=20261129-check` so returning browsers pick up the new layout (assets are `immutable` for a year).
+- `config/site-template-lock.json` version `2026-11-29.2`; refreshed sha256 for `site/index.html` and `site/assets/styles.css`.
 
 ## 2026-11-28 — Replace coverage/route map with “Where we test” route map
 

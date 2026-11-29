@@ -1,11 +1,11 @@
 {
-  "version": "2026-11-29.1",
+  "version": "2026-11-29.2",
   "owner": "NorCal CARB Mobile LLC",
   "requiredPhoneDisplay": "(916) 890-4427",
   "requiredPhoneSchema": "+1-916-890-4427",
   "requiredPhoneHref": "tel:+19168904427",
   "protectedFiles": {
-    "site/index.html": "7eb63ee2613379efb1f64841d3ff4f9d391573f535bb58cdb6a1914e30c59cc3",
+    "site/index.html": "1653578ba6a7f41efff7921e48a4a31a57f492f5039143b918e856adef45a6d0",
     "site/assets/styles.css": "52253e9ea03b2f8684886fbca0d6c3c25f2563e8bd02f34177fa24f671cb8af3",
     "site/assets/img/ncm-logo.png": "67b19146a70efddfcba3391409aa2fc05515679e14d843724e0e6bf48d182f58",
     "site/assets/img/norcal-carb-mobile-logo-250th.png": "774fb7772bfacb03a6410a2acc21772d4dd40f016edb9769d0c89e51f42f04b2",
