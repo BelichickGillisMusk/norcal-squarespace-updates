@@ -39,12 +39,13 @@
       "allowed_destination_addresses": ["carb@norcalcarbmobile.com", "fsu9913@gmail.com"]
     }
   ],
+  "kv_namespaces": [
+    { "binding": "BAIT_CLICKS", "id": "425f6c0953314f9aaf38d0df14f808e1" }
+  ],
   // OPTIONAL — contact-form lead backup (env.LEADS). Do NOT uncomment with a
   // placeholder id; wrangler deploy will fail. After `npx wrangler kv namespace create LEADS`,
   // paste the real id:
-  // "kv_namespaces": [
-  //   { "binding": "LEADS", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
-  // ],
+  // { "binding": "LEADS", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
   // CONTACT_TO is no longer read by the Worker (kept in sync with FORM_TO).
   "vars": {
     "CONTACT_TO": "carb@norcalcarbmobile.com",
