@@ -68,6 +68,7 @@ export const LEGACY_BLOG_SLUGS = new Set([
   "when-every-minute-counts-how-norcal-carb-mobile-saved-banwait-truckings-deadline",
   "when-friday-deadline-pressure-hits-how-norcal-carb-mobile-kept-the-plaster-groups-f550-fleet-compliant",
   "woodland-agriculture-meets-carb-compliance",
+  "would-1960s-rock-tour-bus-pass-carb-clean-truck-check",
   "your-guide-to-carbs-deadlines-and-requirements-for-2025",
 ]);
 

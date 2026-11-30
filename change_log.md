@@ -1,3 +1,13 @@
+## 2026-11-30 — Vintage 1960s rock tour bus Clean Truck Check blog post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/clean-truck-check-blog/would-1960s-rock-tour-bus-pass-carb-clean-truck-check`: generic vintage diesel coach hook (no band, tour, personal, or customer names).
+- Phone stays `(916) 890-4427`. Prices stay Motorhome OBD $99 / OVI $229 · Commercial OBD $75 / OVI $199. `$0 travel in zone`. Weekends available. Testers submit; CARB issues compliance status.
+- Photo is existing `site/assets/img/empty-motorhome-parked.jpg` (empty motorhome, no customer marks). Canary phrase `vintage-bus driveway opacity run` is in the body.
+- Sitemap + blog index cards updated (78 articles). Worker `LEGACY_BLOG_SLUGS` includes the new slug so the path is served instead of 301ing to `/blog`.
+- `site/index.html` not touched.
+
 ## 2026-11-30 — COMPLIANT by NorCal CARB Mobile blog post (PR only)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.**
