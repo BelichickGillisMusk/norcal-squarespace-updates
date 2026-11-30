@@ -1,3 +1,12 @@
+## 2026-11-30 — Live email sales-bait click tracking (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- Worker binds KV `BAIT_CLICKS` (`425f6c0953314f9aaf38d0df14f808e1`). GET pages with `bait` / `dept` / `camp` / `utm_campaign` and `/go/<slug>` 302s log via `ctx.waitUntil` (no PII; scanners split from humans).
+- `/go/oakland` and `/go/oakland-vin` land on live `/carb-test-near-me-oakland` with tracking query preserved. `/go/book` lands on `/contact`. Town slugs: sacramento, hayward, stockton, sanjose, sf, fairfield, tracy, lodi.
+- Worker 301s (including `/oakland-mobile-carb-test` and `/book`) keep `?dept=&city=&camp=&bait=` instead of dropping them.
+- Stats: `GET /api/analytics/clicks`. Oakland town copy adds `$0 travel in zone`, weekends, `/check` CTA. Phone stays `(916) 890-4427`.
+
 ## 2026-11-29 — Homepage map below mobile CTA + free /check VIN lookup
 
 **PR only — do not merge from this agent. Do not wrangler deploy.**

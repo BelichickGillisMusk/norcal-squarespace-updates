@@ -32,6 +32,10 @@ custom_domain = true
 name = "EMAIL"
 allowed_destination_addresses = ["carb@norcalcarbmobile.com", "fsu9913@gmail.com"]
 
+[[kv_namespaces]]
+binding = "BAIT_CLICKS"
+id = "425f6c0953314f9aaf38d0df14f808e1"
+
 # OPTIONAL — contact-form lead backup (env.LEADS). Do NOT uncomment with a
 # placeholder id; wrangler deploy will fail until a real namespace id is pasted.
 #   npx wrangler kv namespace create LEADS

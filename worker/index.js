@@ -22,6 +22,7 @@ import { LEGACY_BLOG_SLUGS, LEGACY_BLOG_FALLBACKS } from './blog-redirects.js';
 import { handleContact } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
 import { handleVinCheck } from './vin-check.js';
+import { applySearch, handleClicksApi, handleGoRoute, maybeTrackPageView } from './bait-clicks.js';
 
 const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=16019693078134296096';
 // Final Google Maps URL for the /reviews redirects, so the browser skips Google's own 302 hop.
@@ -411,8 +412,8 @@ function resolveRedirect(pathname, search = '') {
     REDIRECTS[clean] ||
     legacyBlogTarget(clean) ||
     serviceLocationsTarget(clean);
-  if (target && target !== pathname) return target;
-  if (clean !== pathname) return clean + (search || '');
+  if (target && target !== pathname) return applySearch(target, search);
+  if (clean !== pathname) return applySearch(clean, search);
   return null;
 }
 
@@ -425,7 +426,7 @@ function notFound(res) {
 const ALIAS_DOMAINS = ['mobileovitest.com', 'www.mobileovitest.com'];
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // Redirect alias domains to the canonical domain
@@ -445,6 +446,11 @@ export default {
     if (url.pathname === '/api/vin-check') {
       return handleVinCheck(request);
     }
+    if (url.pathname === '/api/analytics/clicks' || url.pathname === '/api/analytics/clicks/') {
+      return handleClicksApi(request, env);
+    }
+    const goRes = handleGoRoute(request, env, ctx);
+    if (goRes) return goRes;
     // Old Squarespace URLs, legacy blog paths, and canonical-path normalization
     // (.html, /index.html, trailing slash). All 301s, one hop, before assets.
     // /api/* is left alone so the contact handler and any future API routes
@@ -458,6 +464,8 @@ export default {
         });
       }
     }
+
+    maybeTrackPageView(request, env, ctx);
 
     // Everything else → static assets; inject branding, schema, and CF Web Analytics.
     // /404 is a real file, so html_handling would answer it with 200. Force 404.

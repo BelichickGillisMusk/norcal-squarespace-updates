@@ -56,6 +56,28 @@ jobs:
       - name: Unit tests
         run: node worker/blog-share.test.js
 
+  bait-clicks:
+    runs-on: ubuntu-latest
+    name: Sales bait click tracking
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests
+        run: node worker/bait-clicks.test.js
+
+  vin-check:
+    runs-on: ubuntu-latest
+    name: VIN check parser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests
+        run: node worker/vin-check.test.js
+
   attention-hq-fixture:
     runs-on: ubuntu-latest
     name: Attention HQ dry-run (fixture)
