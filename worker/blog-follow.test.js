@@ -59,6 +59,8 @@ for (const [dir, prefix] of dirs) {
     const snippetAt = html.indexOf('ncm-follow-band');
     const snippet = html.slice(snippetAt, snippetAt + 1200);
     assert(!snippet.includes('https://x.com/carbcleantruck'), `${rel} follow band has no retired X`);
+    assert(!html.includes('https://x.com/carbcleantruck'), `${rel} no retired X href`);
+    assert(!html.includes('https://twitter.com/carbcleantruck'), `${rel} no retired twitter href`);
     assert(!/Bryan|Gillis/.test(snippet), `${rel} follow copy has no names`);
     assert(!/628/.test(snippet), `${rel} follow copy has no 628`);
     const r = applyBlogFollow(html);

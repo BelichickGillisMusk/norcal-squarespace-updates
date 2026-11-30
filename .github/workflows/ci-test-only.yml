@@ -67,6 +67,17 @@ jobs:
       - name: Unit tests
         run: node worker/bait-clicks.test.js
 
+  blog-follow:
+    runs-on: ubuntu-latest
+    name: Blog Watch and Follow socials
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests
+        run: node worker/blog-follow.test.js
+
   blog-3link:
     runs-on: ubuntu-latest
     name: Blog in-body 3-link rule
