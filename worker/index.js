@@ -21,6 +21,7 @@ import { EmailMessage } from 'cloudflare:email';
 import { LEGACY_BLOG_SLUGS, LEGACY_BLOG_FALLBACKS } from './blog-redirects.js';
 import { handleContact } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
+import { applyBlogFollow } from './blog-follow.js';
 import { handleVinCheck } from './vin-check.js';
 import { applySearch, handleClicksApi, handleGoRoute, maybeTrackPageView } from './bait-clicks.js';
 
@@ -475,7 +476,7 @@ export default {
     const force404 = canonicalPath(url.pathname) === '/404' || assetRes.status === 404;
     if (!ct.includes('text/html')) return force404 ? notFound(assetRes) : assetRes;
     const isContact = canonicalPath(url.pathname) === '/contact';
-    // Blog posts: share row (Facebook, X, LinkedIn, text, copy link) + per-post og:image.
+    // Blog posts: share row + follow callout (YouTube / Facebook / X) + per-post og:image.
     let headTags = BRANDING_TAGS;
     if (!force404 && assetRes.status === 200 && isBlogPostPath(canonicalPath(url.pathname))) {
       const post = applyBlogShare(
@@ -483,9 +484,10 @@ export default {
         `https://norcalcarbmobile.com${canonicalPath(url.pathname)}`,
       );
       if (post.applied) headTags = POST_ICON_TAGS + post.headTags;
+      const followed = applyBlogFollow(post.html);
       const headers = new Headers(assetRes.headers);
       headers.delete('content-length');
-      assetRes = new Response(post.html, { status: assetRes.status, headers });
+      assetRes = new Response(followed.html, { status: assetRes.status, headers });
     }
     const page = new HTMLRewriter()
       .on('head', {
