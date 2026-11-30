@@ -25,6 +25,10 @@ import { applyBlogFollow } from './blog-follow.js';
 import { handleVinCheck } from './vin-check.js';
 import { applySearch, handleClicksApi, handleGoRoute, maybeTrackPageView } from './bait-clicks.js';
 
+/** IndexNow key file — served at /{key}.txt as text/plain (also in site/). */
+const INDEXNOW_KEY = 'f9de6944dc9510491a879686390625aa';
+const INDEXNOW_PATH = `/${INDEXNOW_KEY}.txt`;
+
 const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=16019693078134296096';
 // Final Google Maps URL for the /reviews redirects, so the browser skips Google's own 302 hop.
 const GOOGLE_REVIEWS_REDIRECT = 'https://www.google.com/maps?cid=16019693078134296096';
@@ -157,7 +161,7 @@ function schemaTag(pageUrl) {
         sameAs: [
           'https://www.facebook.com/carbcleantruckcheck/',
           'https://www.instagram.com/carb.mobiletruckcheck/',
-          'https://x.com/carbcleantruck',
+          'https://x.com/norcalcrbmbl',
           'https://www.youtube.com/@norcalcarbmobile',
           GOOGLE_REVIEWS_URL
         ]
@@ -437,6 +441,16 @@ export default {
       return new Response(null, {
         status: 301,
         headers: { 'Location': url.toString(), 'Cache-Control': 'public, max-age=86400' },
+      });
+    }
+
+    if (url.pathname === INDEXNOW_PATH) {
+      return new Response(INDEXNOW_KEY, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=86400',
+        },
       });
     }
 

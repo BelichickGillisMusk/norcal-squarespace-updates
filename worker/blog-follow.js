@@ -63,6 +63,8 @@ export function replaceRetiredSocial(html) {
   if (!html) return html;
   return html
     .replaceAll('https://x.com/carbcleantruck', X_HANDLE)
+    .replaceAll('https://twitter.com/carbcleantruck', X_HANDLE)
+    .replaceAll('https://www.twitter.com/carbcleantruck', X_HANDLE)
     .replaceAll('https://www.youtube.com/@CARBCLEANTRUCKMOBILE', YT_CHANNEL)
     .replaceAll('https://youtube.com/@CARBCLEANTRUCKMOBILE', YT_CHANNEL);
 }

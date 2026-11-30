@@ -1,3 +1,12 @@
+## 2026-11-30 — X handle, Full Care copy, IndexNow key (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** Workers Builds deploys from main after owner merge.
+
+- Live X profile is `https://x.com/norcalcrbmbl`. Replaced `x.com/carbcleantruck` and `twitter.com/carbcleantruck` in `site/`, Worker schema `sameAs`, and the Squarespace schema template. Facebook `facebook.com/carbcleantruckcheck`, Instagram `carb.mobiletruckcheck`, and `carbcleantruckcheck.app` unchanged. Watch & Follow bands already used norcalcrbmbl.
+- Homepage Full Care (`#fullcare`) and other customer-visible `CTC` / `CTC-VIS` copy under `site/` now use “Clean Truck Check” / “Clean Truck Check vehicle system”. URL slugs and image filenames left as-is.
+- IndexNow key file `site/f9de6944dc9510491a879686390625aa.txt` (content is the key). Worker answers `GET /f9de6944dc9510491a879686390625aa.txt` with 200 `text/plain` before asset routing.
+- Phone stays `(916) 890-4427`. `config/site-template-lock.json` version `2026-11-30.3`; refreshed sha256 for `site/index.html`.
+
 ## 2026-11-30 — Homepage bottom teaser for Rancho Cordova OVI post (PR only)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.** Separate commit from the blog post.

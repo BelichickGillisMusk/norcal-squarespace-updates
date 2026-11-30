@@ -70,7 +70,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>Free CARB VIN Compliance Check</h1>
-      <p class="lede">Paste a 17-character VIN. We look up the live Clean Truck Check status on CARB’s public CTC-VIS page. Testers submit results; CARB issues compliance certificates.</p>
+      <p class="lede">Paste a 17-character VIN. We look up the live Clean Truck Check status on CARB’s public Clean Truck Check vehicle system page. Testers submit results; CARB issues compliance certificates.</p>
       <form class="vin-widget" id="vin-form" action="/check" method="get">
         <label for="vin-input"><strong>VIN</strong></label>
         <div class="vin-widget-row">
@@ -177,7 +177,7 @@
       if (data.checkedAt) {
         body += '<p style="margin:0 0 8px;color:var(--muted);font-size:.88rem">Checked ' + escapeHtml(data.checkedAt) + '</p>';
       }
-      body += '<p style="margin:0;color:var(--muted);font-size:.92rem">Live status from CARB\'s public CTC-VIS lookup. Testers submit results; CARB issues compliance certificates.</p>';
+      body += '<p style="margin:0;color:var(--muted);font-size:.92rem">Live status from CARB\'s public Clean Truck Check vehicle system lookup. Testers submit results; CARB issues compliance certificates.</p>';
       body += fallbackButton(data.vin, false);
     } else if (data && data.fallback) {
       body += '<p style="margin:0 0 6px;color:var(--muted);font-size:.9rem">VIN ' + escapeHtml(data.vin || vin) + '</p>';
