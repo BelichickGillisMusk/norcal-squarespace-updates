@@ -1,9 +1,9 @@
 /**
  * POST /api/contact — persist the lead, then email it.
  *
- * KV (env.LEADS) is optional: if the owner has not bound a namespace yet,
- * submissions still go out through env.EMAIL. If EMAIL.send throws but KV
- * stored the lead, we still return 200 so the customer is not told it failed.
+ * KV (env.LEADS) is bound in wrangler.jsonc / wrangler.toml. Submissions still
+ * go out through env.EMAIL when KV is missing in tests. If EMAIL.send throws
+ * but KV stored the lead, we still return 200 so the customer is not told it failed.
  *
  * Binding: EMAIL (send_email) allowed_destination_addresses includes FORM_TO
  * and FORM_TO_FALLBACK. From: website@norcalcarbmobile.com (zone address).

@@ -36,12 +36,9 @@ allowed_destination_addresses = ["carb@norcalcarbmobile.com", "fsu9913@gmail.com
 binding = "BAIT_CLICKS"
 id = "425f6c0953314f9aaf38d0df14f808e1"
 
-# OPTIONAL — contact-form lead backup (env.LEADS). Do NOT uncomment with a
-# placeholder id; wrangler deploy will fail until a real namespace id is pasted.
-#   npx wrangler kv namespace create LEADS
-# [[kv_namespaces]]
-# binding = "LEADS"
-# id = "PASTE_KV_NAMESPACE_ID_HERE"
+[[kv_namespaces]]
+binding = "LEADS"
+id = "9fc15964a49045859784c84b4ce7b4a9"
 
 # CONTACT_TO is no longer read by the Worker (kept in sync with FORM_TO).
 [vars]
