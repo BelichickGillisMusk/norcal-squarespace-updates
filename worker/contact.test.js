@@ -398,10 +398,21 @@ function assertSafeIntake(ev, msg) {
       const parsed = JSON.parse(stripped);
       assert(parsed.observability && parsed.observability.enabled === true, `${cfg.path} observability.enabled must be true`);
       assert(parsed.observability.head_sampling_rate === 1, `${cfg.path} head_sampling_rate must be 1`);
+      const leads = (parsed.kv_namespaces || []).find((ns) => ns.binding === 'LEADS');
+      assert(leads && leads.id === '9fc15964a49045859784c84b4ce7b4a9', `${cfg.path} must bind LEADS KV 9fc15964a49045859784c84b4ce7b4a9`);
     } else {
       assert(/\[observability\]/.test(cfg.text) && /^\s*enabled\s*=\s*true\s*$/m.test(cfg.text), `${cfg.path} must set [observability] enabled = true`);
       assert(/^\s*head_sampling_rate\s*=\s*1\s*$/m.test(cfg.text), `${cfg.path} must set head_sampling_rate = 1`);
+      const kvBlocks = cfg.text.split(/\[\[kv_namespaces\]\]/).slice(1);
+      const leadsBlock = kvBlocks.find((b) => /^\s*binding\s*=\s*"LEADS"/m.test(b));
+      assert(leadsBlock && /id\s*=\s*"9fc15964a49045859784c84b4ce7b4a9"/.test(leadsBlock), `${cfg.path} must bind LEADS KV 9fc15964a49045859784c84b4ce7b4a9`);
     }
+  }
+
+  for (const page of ['site/carb-obd-test.html', 'site/carb-ovi-test.html', 'site/motorhome-carb-test.html']) {
+    const html = readFileSync(join(root, page), 'utf8');
+    assert(/name="website"/.test(html), `${page} honeypot must be name="website"`);
+    assert(!/<input[^>]*class="hp"[^>]*name="company"/.test(html), `${page} must not use company as honeypot`);
   }
 }
 
