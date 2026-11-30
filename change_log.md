@@ -1,3 +1,16 @@
+## 2026-11-30 — Rancho Cordova OVI smoke-test blog post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/blog/ovi-smoke-test-rancho-cordova`: mobile OVI with Wager 6500 at the yard. Canary phrase `Folsom-side snap-and-read stop` is in the body.
+- Photos: `site/assets/img/ovi-rancho-cordova-wager-6500.jpg` (EXIF orientation baked with `exif_transpose`, no extra rotate) and `site/assets/img/ovi-rancho-cordova-cummins-x15.jpg` (X15 100th Anniversary Edition; not framed as an OVI truck). EXIF GPS/camera stripped; owner copyright kept.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199 · Motorhome $99/$229. Testers submit; CARB issues compliance status. No CTC in customer copy.
+- In-body links: `/contact`, `/check`, `/carb-test-near-me-rancho-cordova`, and `https://carbcleantruckcheck.app`. Watch & Follow band matches PR #246.
+- Sitemap + blog index cards updated (79 articles). `POST_LANDERS` maps the slug to the Rancho Cordova lander.
+- Site lock: `site/assets/styles.css` hash in `config/site-template-lock.json` updated to the PR #246 file (follow-band CSS). Homepage lock bump is a separate commit.
+- No IndexNow key/script in this repo. After deploy, ping IndexNow for `https://norcalcarbmobile.com/blog/ovi-smoke-test-rancho-cordova`.
+- In-body social links include YouTube, Facebook, X (`x.com/carbcleantruck`), and Instagram, plus the PR #246 Watch & Follow band (`x.com/norcalcrbmbl`). Favorite-stop copy names Players Sports Pub & Grill as a weekend Fair Oaks lunch.
+
 ## 2026-11-30 — Vintage 1960s rock tour bus Clean Truck Check blog post (PR only)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.**

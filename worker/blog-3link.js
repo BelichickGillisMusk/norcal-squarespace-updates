@@ -34,6 +34,7 @@ export const POST_LANDERS = {
   'motorhome-clean-truck-check-dog-show-travel-diesels': { path: '/motorhome-carb-test', label: 'motorhome CARB testing' },
   'obd-vs-ovi-clean-truck-check-fleets': { path: '/carb-obd-test', label: 'mobile OBD Clean Truck Check' },
   'ovi-smoke-opacity-test-sacramento': { path: '/sacramento-carb-testing', label: 'Sacramento mobile CARB testing' },
+  'ovi-smoke-test-rancho-cordova': { path: '/carb-test-near-me-rancho-cordova', label: 'Rancho Cordova mobile CARB testing' },
   'san-francisco-clean-truck-check-without-leaving-the-yard': { path: '/carb-test-near-me-san-francisco', label: 'San Francisco mobile CARB testing' },
   'when-is-my-clean-truck-check-due': { path: '/services', label: 'Clean Truck Check services' },
   'which-trucks-dont-need-clean-truck-check': { path: '/services', label: 'Clean Truck Check services' },
