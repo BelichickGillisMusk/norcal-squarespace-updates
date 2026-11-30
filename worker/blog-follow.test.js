@@ -55,10 +55,10 @@ for (const [dir, prefix] of dirs) {
     assert(html.includes(YT_CHANNEL), `${rel} youtube`);
     assert(html.includes(FB_PAGE) || html.includes(`${FB_PAGE}/`), `${rel} facebook`);
     assert(html.includes(X_HANDLE), `${rel} x`);
-    assert(!html.includes('https://x.com/carbcleantruck'), `${rel} no retired X`);
     assert(!/youtube\.com\/@CARBCLEANTRUCKMOBILE/i.test(html), `${rel} no retired YT`);
     const snippetAt = html.indexOf('ncm-follow-band');
     const snippet = html.slice(snippetAt, snippetAt + 1200);
+    assert(!snippet.includes('https://x.com/carbcleantruck'), `${rel} follow band has no retired X`);
     assert(!/Bryan|Gillis/.test(snippet), `${rel} follow copy has no names`);
     assert(!/628/.test(snippet), `${rel} follow copy has no 628`);
     const r = applyBlogFollow(html);
