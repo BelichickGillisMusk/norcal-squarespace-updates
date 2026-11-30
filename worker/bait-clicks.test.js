@@ -49,7 +49,15 @@ function mockKv(store) {
     async put(key, value) {
       store.set(key, value);
     },
+    async list({ prefix = '', cursor } = {}) {
+      const names = [...store.keys()].filter((k) => k.startsWith(prefix)).sort();
+      return { keys: names.map((name) => ({ name })), list_complete: true, cursor };
+    },
   };
+}
+
+function storedEvents(store) {
+  return [...store.values()].map((raw) => JSON.parse(raw));
 }
 
 function testCtx() {
@@ -134,12 +142,20 @@ assertEqual(GO_ROUTES.lodi.path, '/clean-truck-check-lodi', 'lodi town page');
   assertEqual(q.get('bait'), 'oakland-cluster', '/go/oakland default bait');
 }
 
-assertEqual(
-  resolveGoTarget('/go/vin-check', ''),
-  '/check?bait=free-vin-check',
-  '/go/vin-check → /check',
-);
-assertEqual(resolveGoTarget('/go/book', ''), '/contact?bait=book-now', '/go/book → /contact');
+{
+  const loc = resolveGoTarget('/go/vin-check', '');
+  const q = new URLSearchParams(loc.split('?')[1]);
+  assert(loc.startsWith('/check?'), '/go/vin-check → /check');
+  assertEqual(q.get('bait'), 'free-vin-check', '/go/vin-check default bait');
+  assertEqual(q.get('ncm_go'), '1', '/go/vin-check marks redirect landing');
+}
+{
+  const loc = resolveGoTarget('/go/book', '');
+  const q = new URLSearchParams(loc.split('?')[1]);
+  assert(loc.startsWith('/contact?'), '/go/book → /contact');
+  assertEqual(q.get('bait'), 'book-now', '/go/book default bait');
+  assertEqual(q.get('ncm_go'), '1', '/go/book marks redirect landing');
+}
 assertEqual(resolveGoTarget('/go/nope', ''), null, 'unknown /go slug is not a town page');
 
 assert(isScanner(pageReq('/x', { ua: 'Mimecast URL Protection' })), 'Mimecast is scanner');
@@ -165,12 +181,8 @@ assert(
   'page without bait/dept/camp is not auto-tracked',
 );
 assert(
-  !shouldAutoTrack(
-    pageReq('/carb-test-near-me-oakland?dept=sales', {
-      headers: { referer: 'https://www.norcalcarbmobile.com/go/oakland?dept=sales' },
-    }),
-  ),
-  'destination of /go is not double-counted',
+  !shouldAutoTrack(pageReq('/carb-test-near-me-oakland?dept=sales&ncm_go=1')),
+  'ncm_go=1 landing is not auto-tracked even with no Referer',
 );
 
 {
@@ -183,18 +195,15 @@ assert(
     ctx,
   );
   await flush();
-  assert(store.size === 1, 'page-query bait click wrote a day key');
-  const day = JSON.parse([...store.values()][0]);
-  const bucket = Object.values(day.by_campaign)[0];
-  assertEqual(bucket.human_clicks, 1, 'human click counted');
-  assertEqual(bucket.scanner_clicks, 0, 'human is not scanner');
-  assert(bucket.unique_visitors.length === 1, 'unique visitor stored');
-  assertEqual(day.by_dept.sales.human_clicks, 1, 'by_dept sales');
-  assertEqual(day.by_city.oakland.human_clicks, 1, 'by_city oakland');
-  assertEqual(day.recent[0].path, '/oakland-mobile-carb-test', 'recent path is the page');
-  assertEqual(day.recent[0].is_scanner, false, 'recent is human');
-  assert(!JSON.stringify(day).includes('203.0.113.10'), 'IP is not stored');
-  assert(!JSON.stringify(day).includes(CHROME), 'UA is not stored');
+  assert(store.size === 1, 'page-query bait click wrote one event key');
+  const ev = storedEvents(store)[0];
+  assertEqual(ev.is_scanner, false, 'human is not scanner');
+  assertEqual(ev.path, '/oakland-mobile-carb-test', 'event path is the page');
+  assertEqual(ev.dept, 'sales', 'event dept');
+  assertEqual(ev.city, 'oakland', 'event city');
+  assert(ev.visitor && ev.visitor.length === 12, 'anonymized visitor key stored');
+  assert(!JSON.stringify(ev).includes('203.0.113.10'), 'IP is not stored');
+  assert(!JSON.stringify(ev).includes(CHROME), 'UA is not stored');
 }
 
 {
@@ -208,11 +217,14 @@ assert(
   const q = new URLSearchParams(loc.split('?')[1]);
   assertEqual(q.get('dept'), 'sales', '/go/oakland Location keeps dept');
   assertEqual(q.get('camp'), 'oakland-cluster-nov29', '/go/oakland Location keeps camp');
+  assertEqual(q.get('ncm_go'), '1', '/go/oakland Location marks the landing');
   await flush();
-  const day = JSON.parse([...store.values()][0]);
-  const bucket = Object.values(day.by_campaign)[0];
-  assertEqual(bucket.human_clicks, 1, '/go/oakland logged a human click');
-  assertEqual(day.recent[0].path, '/carb-test-near-me-oakland', '/go/oakland logs destination path');
+  const ev = storedEvents(store)[0];
+  assertEqual(ev.path, '/carb-test-near-me-oakland', '/go/oakland logs destination path');
+  assertEqual(ev.is_scanner, false, '/go/oakland logged a human click');
+  maybeTrackPageView(pageReq(loc), env, ctx);
+  await flush();
+  assertEqual(store.size, 1, '/go landing without Referer is not double-counted');
 }
 
 {
@@ -221,11 +233,14 @@ assert(
   const env = { BAIT_CLICKS: mockKv(store) };
   const res = handleGoRoute(pageReq('/go/vin-check'), env, ctx);
   assertEqual(res.status, 302, '/go/vin-check is 302');
-  assertEqual(res.headers.get('Location'), '/check?bait=free-vin-check', '/go/vin-check Location');
+  const loc = res.headers.get('Location');
+  assert(loc.startsWith('/check?'), '/go/vin-check Location path');
+  const q = new URLSearchParams(loc.split('?')[1]);
+  assertEqual(q.get('bait'), 'free-vin-check', '/go/vin-check Location bait');
   await flush();
-  const day = JSON.parse([...store.values()][0]);
-  assertEqual(day.recent[0].path, '/check', '/go/vin-check logs /check');
-  assertEqual(day.recent[0].bait, 'free-vin-check', '/go/vin-check default bait');
+  const ev = storedEvents(store)[0];
+  assertEqual(ev.path, '/check', '/go/vin-check logs /check');
+  assertEqual(ev.bait, 'free-vin-check', '/go/vin-check default bait');
 }
 
 {
@@ -274,9 +289,34 @@ assert(
   assertEqual(hayBody.by_city.hayward.human_clicks, 1, 'by_city filter hayward');
   assert(!hayBody.by_city.oakland, 'city filter drops oakland side counts');
 
+  const scanDept = await handleClicksApi(pageReq('/api/analytics/clicks?camp=scan-only'), env);
+  const scanDeptBody = await scanDept.json();
+  assertEqual(scanDeptBody.totals.human_clicks, 0, 'camp filter totals match campaigns');
+  assertEqual(scanDeptBody.by_department.sales.scanner_clicks, 1, 'by_department comes from filtered campaigns');
+  assert(!scanDeptBody.by_city.hayward, 'camp filter drops unrelated cities from by_city');
+
   const dept = await handleClicksApi(pageReq('/api/analytics/clicks?dept=sales'), env);
   const deptBody = await dept.json();
   assert(deptBody.campaigns.length >= 2, 'dept=sales includes both campaigns');
+}
+
+{
+  const store = new Map();
+  const { ctx, flush } = testCtx();
+  const env = { BAIT_CLICKS: mockKv(store) };
+  handleGoRoute(pageReq('/go/oakland?dept=sales&camp=a', { ip: '203.0.113.30' }), env, ctx);
+  handleGoRoute(pageReq('/go/hayward?dept=ops&camp=b', { ip: '203.0.113.31' }), env, ctx);
+  await flush();
+  assertEqual(store.size, 2, 'concurrent /go writes keep both campaign events');
+  const both = await handleClicksApi(pageReq('/api/analytics/clicks'), env);
+  const bothBody = await both.json();
+  assertEqual(bothBody.campaigns.length, 2, 'concurrent campaigns both survive');
+  const campB = await handleClicksApi(pageReq('/api/analytics/clicks?camp=b'), env);
+  const campBBody = await campB.json();
+  assertEqual(campBBody.campaigns.length, 1, 'camp=b is one campaign');
+  assertEqual(campBBody.totals.human_clicks, 1, 'camp=b totals are not mixed with camp=a');
+  assertEqual(campBBody.by_department.ops.human_clicks, 1, 'camp=b by_department is ops only');
+  assert(!campBBody.by_department.sales, 'camp=b does not include sales');
 }
 
 {

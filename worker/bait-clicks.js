@@ -3,6 +3,7 @@
  *
  * - /go/<slug> 302s (logs via ctx.waitUntil)
  * - Any GET page with bait|dept|camp|utm_campaign logs the same way
+ * - Each click is its own KV key so concurrent writes cannot clobber a shared day record
  * - KV unavailable must never delay or fail the response
  *
  * No PII: visitor key is sha256(day|ip|ua).slice(0, 12)
@@ -10,7 +11,7 @@
 
 export const BAIT_KV_TTL_SECONDS = 180 * 24 * 60 * 60;
 export const MAX_RECENT = 30;
-export const MAX_UNIQUES = 250;
+export const GO_MARK = 'ncm_go';
 
 const TRACK_PARAMS = ['bait', 'dept', 'camp', 'utm_campaign'];
 
@@ -123,6 +124,11 @@ function slugFromGo(pathname) {
   return match ? match[1].toLowerCase() : null;
 }
 
+function paramsToLocation(path, params) {
+  const qs = params.toString();
+  return path + (qs ? `?${qs}` : '');
+}
+
 export function resolveGoTarget(pathname, search = '') {
   const slug = slugFromGo(pathname);
   if (!slug) return null;
@@ -132,8 +138,8 @@ export function resolveGoTarget(pathname, search = '') {
   for (const [key, value] of Object.entries(route.defaults || {})) {
     if (!params.get(key)) params.set(key, value);
   }
-  const qs = params.toString();
-  return route.path + (qs ? `?${qs}` : '');
+  params.set(GO_MARK, '1');
+  return paramsToLocation(route.path, params);
 }
 
 function hasTrackParam(url) {
@@ -155,53 +161,29 @@ function campaignFields(url, path) {
   };
 }
 
-function emptyDay() {
-  return { by_campaign: {}, by_dept: {}, by_city: {}, recent: [] };
+function campaignKeyOf(event) {
+  return `${event.dept || ''}|${event.camp || ''}|${event.bait || ''}|${event.city || ''}|${event.path || ''}`;
 }
 
-function bumpSide(map, name, human, scanner) {
-  if (!name) return;
-  if (!map[name]) map[name] = { human_clicks: 0, scanner_clicks: 0 };
-  if (human) map[name].human_clicks += 1;
-  else map[name].scanner_clicks += 1;
+function publicEvent(event) {
+  return {
+    timestamp: event.timestamp,
+    dept: event.dept,
+    camp: event.camp,
+    bait: event.bait,
+    city: event.city,
+    path: event.path,
+    is_scanner: event.is_scanner,
+    device_type: event.device_type,
+  };
 }
 
 async function recordClick(env, event) {
   const kv = env && env.BAIT_CLICKS;
-  if (!kv || typeof kv.get !== 'function') return;
-  const dayKey = `day:${event.day}`;
-  let day;
-  try {
-    const raw = await kv.get(dayKey);
-    day = raw ? JSON.parse(raw) : emptyDay();
-  } catch {
-    day = emptyDay();
-  }
-  if (!day.by_campaign) day.by_campaign = {};
-  if (!day.by_dept) day.by_dept = {};
-  if (!day.by_city) day.by_city = {};
-  if (!Array.isArray(day.recent)) day.recent = [];
-
-  const bucket = day.by_campaign[event.campaignKey] || {
-    human_clicks: 0,
-    unique_visitors: [],
-    scanner_clicks: 0,
-    first_click_at: event.at,
-    last_click_at: event.at,
-  };
-  if (event.is_scanner) bucket.scanner_clicks += 1;
-  else {
-    bucket.human_clicks += 1;
-    if (event.visitor && !bucket.unique_visitors.includes(event.visitor)) {
-      if (bucket.unique_visitors.length < MAX_UNIQUES) bucket.unique_visitors.push(event.visitor);
-    }
-  }
-  if (!bucket.first_click_at) bucket.first_click_at = event.at;
-  bucket.last_click_at = event.at;
-  day.by_campaign[event.campaignKey] = bucket;
-  bumpSide(day.by_dept, event.dept, !event.is_scanner, event.is_scanner);
-  bumpSide(day.by_city, event.city, !event.is_scanner, event.is_scanner);
-  day.recent.unshift({
+  if (!kv || typeof kv.put !== 'function') return;
+  const id = `${event.at}:${crypto.randomUUID()}`;
+  const key = `evt:${event.day}:${id}`;
+  const payload = {
     timestamp: event.at,
     dept: event.dept,
     camp: event.camp,
@@ -210,9 +192,9 @@ async function recordClick(env, event) {
     path: event.path,
     is_scanner: event.is_scanner,
     device_type: event.device_type,
-  });
-  day.recent = day.recent.slice(0, MAX_RECENT);
-  await kv.put(dayKey, JSON.stringify(day), { expirationTtl: BAIT_KV_TTL_SECONDS });
+    visitor: event.is_scanner ? '' : event.visitor,
+  };
+  await kv.put(key, JSON.stringify(payload), { expirationTtl: BAIT_KV_TTL_SECONDS });
 }
 
 async function buildClickEvent(request, pathOverride) {
@@ -246,27 +228,14 @@ function scheduleLog(ctx, env, request, pathOverride) {
   return task;
 }
 
-function fromGoReferer(request) {
-  const referer = request.headers.get('referer') || '';
-  if (!referer) return false;
-  try {
-    const ref = new URL(referer);
-    const here = new URL(request.url);
-    if (ref.hostname !== here.hostname) return false;
-    return /^\/go(\/|$)/i.test(ref.pathname);
-  } catch {
-    return false;
-  }
-}
-
 export function shouldAutoTrack(request) {
   if ((request.method || 'GET').toUpperCase() !== 'GET') return false;
   const url = new URL(request.url);
   if (url.pathname.startsWith('/api/')) return false;
   if (slugFromGo(url.pathname)) return false;
   if (STATIC_EXT.test(url.pathname)) return false;
+  if (url.searchParams.get(GO_MARK) === '1') return false;
   if (!hasTrackParam(url)) return false;
-  if (fromGoReferer(request)) return false;
   return true;
 }
 
@@ -283,6 +252,7 @@ export function handleGoRoute(request, env, ctx) {
   if (!location) return null;
   const destPath = location.split('?')[0];
   const destUrl = new URL(location, url);
+  destUrl.searchParams.delete(GO_MARK);
   const logged = new Request(destUrl.toString(), request);
   scheduleLog(ctx, env, logged, destPath);
   return new Response(null, {
@@ -306,6 +276,39 @@ function jsonHeaders() {
     'Cache-Control': 'no-store',
     'X-Robots-Tag': 'noindex, nofollow',
   };
+}
+
+async function listDayEvents(kv, day) {
+  const events = [];
+  if (!kv || typeof kv.list !== 'function' || typeof kv.get !== 'function') return events;
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: `evt:${day}:`, cursor });
+    for (const item of page.keys || []) {
+      try {
+        const raw = await kv.get(item.name);
+        if (raw) events.push(JSON.parse(raw));
+      } catch {
+        // skip a bad event; never fail the stats response
+      }
+    }
+    cursor = page.list_complete === false ? page.cursor : undefined;
+  } while (cursor);
+  return events;
+}
+
+function matchesFilters(event, filterDept, filterCity, filterCamp) {
+  if (filterDept && event.dept !== filterDept) return false;
+  if (filterCity && event.city !== filterCity) return false;
+  if (filterCamp && event.camp !== filterCamp) return false;
+  return true;
+}
+
+function bumpSide(map, name, human) {
+  if (!name) return;
+  if (!map[name]) map[name] = { human_clicks: 0, scanner_clicks: 0 };
+  if (human) map[name].human_clicks += 1;
+  else map[name].scanner_clicks += 1;
 }
 
 export async function handleClicksApi(request, env) {
@@ -334,21 +337,11 @@ export async function handleClicksApi(request, env) {
   const now = new Date();
   for (let i = 0; i < days; i += 1) {
     const d = new Date(now.getTime() - i * 86400000);
-    const day = pacificDay(d);
-    let parsed = emptyDay();
-    if (kv && typeof kv.get === 'function') {
-      try {
-        const raw = await kv.get(`day:${day}`);
-        if (raw) parsed = JSON.parse(raw);
-      } catch {
-        parsed = emptyDay();
-      }
-    }
-    for (const [key, bucket] of Object.entries(parsed.by_campaign || {})) {
+    const dayEvents = await listDayEvents(kv, pacificDay(d));
+    for (const event of dayEvents) {
+      if (!matchesFilters(event, filterDept, filterCity, filterCamp)) continue;
+      const key = campaignKeyOf(event);
       const [dept, camp, bait, city, path] = key.split('|');
-      if (filterDept && dept !== filterDept) continue;
-      if (filterCity && city !== filterCity) continue;
-      if (filterCamp && camp !== filterCamp) continue;
       const row = campaignsMap[key] || {
         dept,
         camp,
@@ -361,37 +354,25 @@ export async function handleClicksApi(request, env) {
         last_click_at: null,
         _visitors: new Set(),
       };
-      row.human_clicks += bucket.human_clicks || 0;
-      row.scanner_clicks += bucket.scanner_clicks || 0;
-      for (const v of bucket.unique_visitors || []) {
-        row._visitors.add(v);
-        unique.add(v);
+      if (event.is_scanner) {
+        row.scanner_clicks += 1;
+        totals.scanner_clicks += 1;
+      } else {
+        row.human_clicks += 1;
+        totals.human_clicks += 1;
+        if (event.visitor) {
+          row._visitors.add(event.visitor);
+          unique.add(event.visitor);
+        }
       }
       row.unique_humans = row._visitors.size;
-      if (!row.last_click_at || (bucket.last_click_at && bucket.last_click_at > row.last_click_at)) {
-        row.last_click_at = bucket.last_click_at || row.last_click_at;
+      if (!row.last_click_at || (event.timestamp && event.timestamp > row.last_click_at)) {
+        row.last_click_at = event.timestamp || row.last_click_at;
       }
       campaignsMap[key] = row;
-      totals.human_clicks += bucket.human_clicks || 0;
-      totals.scanner_clicks += bucket.scanner_clicks || 0;
-    }
-    for (const [name, counts] of Object.entries(parsed.by_dept || {})) {
-      if (filterDept && name !== filterDept) continue;
-      if (!byDepartment[name]) byDepartment[name] = { human_clicks: 0, scanner_clicks: 0 };
-      byDepartment[name].human_clicks += counts.human_clicks || 0;
-      byDepartment[name].scanner_clicks += counts.scanner_clicks || 0;
-    }
-    for (const [name, counts] of Object.entries(parsed.by_city || {})) {
-      if (filterCity && name !== filterCity) continue;
-      if (!byCity[name]) byCity[name] = { human_clicks: 0, scanner_clicks: 0 };
-      byCity[name].human_clicks += counts.human_clicks || 0;
-      byCity[name].scanner_clicks += counts.scanner_clicks || 0;
-    }
-    for (const ev of parsed.recent || []) {
-      if (filterDept && ev.dept !== filterDept) continue;
-      if (filterCity && ev.city !== filterCity) continue;
-      if (filterCamp && ev.camp !== filterCamp) continue;
-      recent.push(ev);
+      bumpSide(byDepartment, event.dept, !event.is_scanner);
+      bumpSide(byCity, event.city, !event.is_scanner);
+      recent.push(publicEvent(event));
     }
   }
 
