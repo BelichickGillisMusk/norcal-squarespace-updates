@@ -1,3 +1,13 @@
+## 2026-11-30 — Video gallery blog post: tester crew, prices, rules (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/blog/clean-truck-check-videos-tester-crew`: 16 YouTube Shorts from `@norcalcarbmobile` (4 cartoon testers: Foggy Fran, Tracy, Moody Margot, Beer Belly Brian; 6 city clips; 6 rules/price clips), each with its own text.
+- Lite embeds: `yt-short-link` thumbnail posters (same pattern as the SF lander) that link to YouTube with no JS; a small inline script swaps in a `youtube-nocookie.com` player only on tap. No YouTube requests on page load. Homepage untouched.
+- Rules copy checked against CARB's semi-annual compliance page and Clean Truck Check FAQ on 2026-11-30: 90-day early submission, every six months by DMV month, VIN digit for out-of-state, annual for ag and CA motorhomes, OBD 4x a year from October 2027. No fee dollar figure stated.
+- Prices: OBD $75 · OVI $199 · Motorhome $99/$229 · 3+ trucks call. Phone `(916) 890-4427`. Testers are labeled fictional cartoon mascots.
+- Sitemap + both blog index files updated (80 articles). `POST_LANDERS` maps the slug to `/meet-the-testers`. All worker tests and site lock pass.
+
 ## 2026-11-30 — X handle, Full Care copy, IndexNow key (PR only)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.** Workers Builds deploys from main after owner merge.
