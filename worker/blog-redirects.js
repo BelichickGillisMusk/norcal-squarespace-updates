@@ -24,6 +24,7 @@ export const LEGACY_BLOG_SLUGS = new Set([
   "clean-truck-check-info-blog",
   "clean-truck-check-what-california-fleet-owners-need-to-know-for-20242025",
   "complete-guide-to-californias-carb-clean-truck-check-program",
+  "compliant-by-norcal-carb-mobile",
   "everything-you-need-to-know-about-carb-compliance",
   "find-key-answers",
   "find-your-vehicles-test-group-engine-family-number-veci-label-for-j1667-smoke-opacity-testing",

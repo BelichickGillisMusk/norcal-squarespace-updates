@@ -1,3 +1,13 @@
+## 2026-11-30 — COMPLIANT by NorCal CARB Mobile blog post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/clean-truck-check-blog/compliant-by-norcal-carb-mobile`: design-preview merch + mobile Clean Truck Check copy. No buy buttons, size charts, retail prices, or shop links.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199 · Motorhome $99/$229. `$0 travel in zone`. Weekends available. Testers submit; CARB issues certificates.
+- Yard photo is existing `site/jobsite/2025-07-09-1.jpg` (company marks already blurred). Canary phrase `clean-hood yard-line check` is in the body.
+- Sitemap + blog index cards updated (77 articles). Worker `LEGACY_BLOG_SLUGS` includes the new slug so the path is served instead of 301ing to `/blog`.
+- `site/index.html` not touched.
+
 ## 2026-11-30 — Live email sales-bait click tracking (PR only)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.**
