@@ -25,6 +25,8 @@ function assert(cond, msg) {
   }
 }
 
+assert(FOLLOW_HTML.includes('id="ncm-follow-style"'), 'inline CSS (styles.css is site-lock hashed)');
+assert(FOLLOW_HTML.includes('box-sizing:border-box'), 'box-sizing in follow CSS');
 assert(FOLLOW_HTML.includes(YT_CHANNEL), 'youtube channel in snippet');
 assert(FOLLOW_HTML.includes(FB_PAGE), 'facebook in snippet');
 assert(FOLLOW_HTML.includes(X_HANDLE), 'x in snippet');
@@ -52,6 +54,7 @@ for (const [dir, prefix] of dirs) {
     const rel = `${dir}/${name}`;
     const html = readFileSync(join(root, rel), 'utf8');
     assert(hasFollowCallout(html), `${rel} has follow callout`);
+    assert(html.includes('id="ncm-follow-style"'), `${rel} inline follow CSS`);
     assert(html.includes(YT_CHANNEL), `${rel} youtube`);
     assert(html.includes(FB_PAGE) || html.includes(`${FB_PAGE}/`), `${rel} facebook`);
     assert(html.includes(X_HANDLE), `${rel} x`);
@@ -63,7 +66,7 @@ for (const [dir, prefix] of dirs) {
     assert(!/628/.test(snippet), `${rel} follow copy has no 628`);
     const r = applyBlogFollow(html);
     assert(!r.applied, `${rel} worker follow is idempotent`);
-    assert((html.match(/ncm-follow-band/g) || []).length === 1, `${rel} exactly one follow band`);
+    assert((html.match(/<section class="ncm-follow-band"/g) || []).length === 1, `${rel} exactly one follow band`);
     const path = prefix + name.replace(/\.html$/, '');
     assert(true, path);
   }
@@ -71,6 +74,7 @@ for (const [dir, prefix] of dirs) {
 assert(posts >= 70, `expected 70+ posts, found ${posts}`);
 
 const index = readFileSync(join(root, 'site/blog/index.html'), 'utf8');
+assert(index.includes('id="ncm-follow-style"'), 'blog index inline follow CSS');
 assert(index.includes(YT_CHANNEL), 'blog index youtube');
 assert(index.includes(FB_PAGE) || index.includes(`${FB_PAGE}/`), 'blog index facebook');
 assert(index.includes(X_HANDLE), 'blog index x');
