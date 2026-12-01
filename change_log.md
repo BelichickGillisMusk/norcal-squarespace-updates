@@ -1,3 +1,13 @@
+## 2026-11-30 — Rancho Cordova photo compress (PR only, Dec 1 bundle with #249)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** Ships in the Dec 1 bundle with PR #249.
+
+- Homepage `#ovi-rancho-cordova`: one compressed preview (`ovi-rancho-cordova-wager-6500-preview.webp` / JPEG fallback, 1040×1387, `loading="lazy"` `decoding="async"`) plus a link to `/blog/ovi-smoke-test-rancho-cordova`. The second photo is removed from the teaser. Alt: `Wager 6500 digital smoke meter set up for a mobile OVI smoke opacity test at a Jackson Road yard near Rancho Cordova`. Nothing above the fold was changed.
+- Site lock: `config/site-template-lock.json` version `2026-11-30.4`; refreshed sha256 for `site/index.html` only. Other protected hashes unchanged.
+- Blog post `site/blog/ovi-smoke-test-rancho-cordova.html` is not edited (PR #249 owns copy/alts). Image files `ovi-rancho-cordova-wager-6500.jpg` and `ovi-rancho-cordova-cummins-x15.jpg` are recompressed in place at the same dimensions (1200×1600 and 1600×1200). Meter photo orientation is unchanged (upright portrait).
+- Rancho Cordova area page `/carb-test-near-me-rancho-cordova`: field-stop photo swapped to a compressed 1040×1387 WebP/JPEG preview with explicit width/height; original alt kept. Shared original `/jobsite/2025-07-09-1.jpg` is left in place for other posts.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199. No Bryan/Gillis names.
+
 ## 2026-11-30 — X handle, Full Care copy, IndexNow key (PR only)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.** Workers Builds deploys from main after owner merge.
