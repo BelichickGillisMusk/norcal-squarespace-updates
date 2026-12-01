@@ -6,10 +6,11 @@
  * Cloudflare Email Workers `send_email` binding (env.EMAIL). No Resend, no API key.
  *
  * Deploy:  NOT on push. Actions → Deploy NorCal CARB Mobile with bryan_go=GO.
- *          Prefer empty-account wrangler.prod-empty.toml only after cutover; until then
- *          live docs still name norcal-squarespace-updates-gillis. See
- *          docs/GITHUB-TEST-NOT-DEPLOY.md and docs/GILLIS-MEMO-HANDOFF-DEPLOY-REVIEW.md.
- *          Do not treat Workers Builds as the ship path.
+ *          During cutover: confirm_worker=norcalcarbmobile-prod uses wrangler.prod-empty.toml
+ *          (custom domains for apex/www). Until empty is live 200 and Gillis domains are
+ *          detached, docs still treat norcal-squarespace-updates-gillis as customer-facing.
+ *          See docs/GITHUB-TEST-NOT-DEPLOY.md, docs/CLOUDFLARE-ACCOUNT-SPLIT.md, and
+ *          docs/GILLIS-MEMO-HANDOFF-DEPLOY-REVIEW.md. Do not treat Workers Builds as the ship path.
  * Binding: EMAIL (send_email) allowed_destination_addresses = FORM_TO plus
  * FORM_TO_FALLBACK. Email Routing only lets the binding send to verified
  * destinations. Primary lead inbox is carb@norcalcarbmobile.com; fallback is

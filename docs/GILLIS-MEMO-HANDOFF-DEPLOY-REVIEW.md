@@ -62,19 +62,20 @@ Per `docs/CLOUDFLARE-ACCOUNT-SPLIT.md` and `docs/GITHUB-TEST-NOT-DEPLOY.md` (aut
 
 | Destination | Account | When it updates the **customer** site |
 |-------------|---------|----------------------------------------|
-| `norcal-squarespace-updates-gillis` | Gillis Institute (`bafa242…`) | **Still the documented live path** until cutover completes |
-| `norcalcarbmobile-prod` | Empty Bryan / Norcal account | **Staging or future live only** — deploy alone does **not** move DNS, custom domains, or detach Gillis routes |
+| `norcal-squarespace-updates-gillis` | Gillis Institute (`bafa242…`) | **Documented live path** until cutover completes (`CLOUDFLARE-ACCOUNT-SPLIT` “Right now”) |
+| `norcalcarbmobile-prod` | Empty Bryan / Norcal account | **Cutover target.** `wrangler.prod-empty.toml` already declares custom domains for `norcalcarbmobile.com` + `www` — a GO deploy can attach production hostnames on that account. That is **not** “staging-only,” and it is also **not** proof cutover finished: nameservers, zone Active, and Gillis detach still decide what customers hit |
 
-**Cutover + routing checks before “site updated” (copy from account-split)**
+**Cutover + routing checks before “site updated” (order matches account-split C→D)**
 
 1. Empty-account zone Active for `norcalcarbmobile.com` (+ www)  
 2. Secrets `CF_GROK_KEY_NCM` + `NORCAL_PROD_CF_ACCOUNT_ID` set (never Gillis id)  
-3. Deploy `norcalcarbmobile-prod` with Bryan `GO`  
+3. Deploy `norcalcarbmobile-prod` with Bryan `GO` (uses `wrangler.prod-empty.toml` — **during** cutover, not after)  
 4. Point nameservers / routes so apex serves the empty Worker  
-5. On **Gillis**, remove custom domains norcalcarbmobile.com / www from `norcal-squarespace-updates-gillis`  
-6. Browser-check apex + `/blog` share links (not bot curl alone)
+5. **Browser-prove** apex + www return HTTP 200 from the empty-account Worker (real browser, not bot curl alone)  
+6. **Only then** on Gillis: remove custom domains norcalcarbmobile.com / www from `norcal-squarespace-updates-gillis` (account-split D: detach after empty is live 200)  
+7. Final post-detach browser check: apex + `/blog` share links still good  
 
-Until 1–5 are done, Step 5 with `confirm_worker=norcalcarbmobile-prod` is a Worker ship, **not** a claim that customers see it.
+Until steps 1–5 prove empty is healthy, do **not** detach Gillis and do **not** declare the customer site updated — even if `norcalcarbmobile-prod` already deployed.
 
 ---
 
@@ -107,21 +108,28 @@ Until (2) is done, **HOLD merges** (Step 0).
 
 ## Blog portal “share button” — current evidence
 
-| Source | Finding |
-|--------|---------|
-| Repo `site/blog.html` / `site/blog/index.html` | Sidebar **Share with fleet** → `/for-clients` + GBP `share.google/…` (present since portal design commit `1112872`, 2026-07-29) |
-| Repo `site/for-clients.html` | Dedicated share-with-fleet page |
-| Git history | No `navigator.share` / `btn-share` control ever landed — portal “share” is the **Share with fleet** link |
-| Live Playwright (2026-11-21 PT) | `/blog` shows **Share with fleet** and **Google Business Profile** — share UI **is live** |
-| Bot/curl barrier | Same URL with non-browser UA → CF challenge HTML — automation falsely reports share “gone” |
-| Proven incomplete-ship class | Workers Builds dropped six live landers (change_log 2026-10-06) |
+There are **two** share surfaces. Do not conflate them.
 
-**Verdict**
+| Surface | What it is | Where |
+|---------|------------|--------|
+| **A. Portal sidebar** | Static **Share with fleet** → `/for-clients` + GBP | `site/blog.html` / index (since design commit `1112872`) |
+| **B. Post share row** | Worker-injected `ncm-share-row` (Facebook / X / LinkedIn / Text / Copy link) via `worker/blog-share.js` → `applyBlogShare` in `worker/index.js` | Every `/blog/<slug>` and `/clean-truck-check-blog/<slug>` **post** — **indexes intentionally excluded** (`isBlogPostPath`) |
 
-1. **Verification barrier:** Managed Challenge / Bot Fight hides share UI from agents and curl.  
-2. **Regression risk:** Workers Builds / push-to-main while GO-only is the written law.  
-3. Do **not** invent a second share control until Bryan says he meant something other than **Share with fleet** (already live).  
-4. Fix: Step 0 + dashboard WAF review — not a hot live patch from Cursor.
+| Evidence | Finding |
+|----------|---------|
+| CI | Job **Blog share links + og:image** runs `node worker/blog-share.test.js` — green on this PR branch |
+| Live Playwright (portal, 2026-11-21 PT) | `/blog` shows **Share with fleet** + GBP (surface A) |
+| Live Playwright (post, 2026-12-01 PT) | `/blog/obd-vs-ovi-clean-truck-check-fleets` shows group **Share this post** with Facebook / X / LinkedIn / Text / Copy (surface B **live**) |
+| Local unit | `node worker/blog-share.test.js` → 1628 passed, 0 failed |
+| Bot/curl | Non-browser UA → CF **“Just a moment…” / 403** — cannot see A or B; looks like share “vanished” |
+| Dual-path regression class | Workers Builds shipping an incomplete tree (landers 404, 2026-10-06) — same class can drop or rewind the Worker that injects surface B |
+
+**Verdict (main barrier / slowdown)**
+
+1. **If Bryan means post Share buttons:** the control is **Worker-injected** (surface B). Auto-deploy / Workers Builds or an old Worker revision is the regression engine; bot challenge is the verification slowdown.  
+2. **If he means the portal page itself:** surface A is still live; surface B was **never** on `/blog` index by design.  
+3. Do not hot-patch live HTML. Fix Step 0, confirm live Worker includes `applyBlogShare`, browser-check a **post** URL, and ask Cloudflare Team about WAF 403 for automation.  
+4. Cloudflare MCP declined — dashboard / Team only.
 
 ---
 
@@ -174,13 +182,16 @@ Skill / channel: **`/agent-sdk-github`** (`githubChannel` + `cursorAccount` + `s
 ## Review checklist (for Bugbot or Security)
 
 - [x] Codex code review on #205 — completed, no findings  
-- [x] Copilot on #205 — two highs; answered in this amendment (auto-deploy-before-merge; cutover-before-apex)  
-- [ ] Bryan-chosen Bugbot **or** Security Review on the amendment PR before Copilot deploy wiring  
+- [x] Copilot on #205 — two highs; answered (auto-deploy-before-merge; cutover-before-apex)  
+- [x] Codex on #255 — completed, no findings  
+- [x] Bugbot on #255 — ran; validator cleared standing findings (re-run after this push if needed)  
+- [x] Copilot on #255 mediums — empty-domain effects, detach-after-200 order, deploy-during-cutover wording  
+- [ ] Owner merge only after Step 0 (`auto-deploy OFF`) confirmed in dashboard  
 - [ ] Handoff never allows agent → apex  
 - [ ] Step 0 auto-deploy OFF required before merge  
-- [ ] Empty-account ship ≠ customer apex until cutover checklist  
+- [ ] Empty-account GO may attach apex/www routes; customer “updated” only after live-200 then Gillis detach  
 - [ ] Deploy secrets named, not inlined; empty account ≠ Gillis  
-- [ ] Share claim evidence-bound (Playwright present; bot curl 403)  
+- [ ] Share claim evidence-bound (Playwright + CI `Blog share links + og:image`; bot curl 403)  
 - [ ] Agent SDK repos list is allowlist-only  
 - [ ] No instruction to merge `main` from Cursor  
 - [ ] No Cloudflare MCP after Bryan declined  
