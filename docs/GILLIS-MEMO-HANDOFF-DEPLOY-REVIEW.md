@@ -65,17 +65,18 @@ Per `docs/CLOUDFLARE-ACCOUNT-SPLIT.md` and `docs/GITHUB-TEST-NOT-DEPLOY.md` (aut
 | `norcal-squarespace-updates-gillis` | Gillis Institute (`bafa242…`) | **Documented live path** until cutover completes (`CLOUDFLARE-ACCOUNT-SPLIT` “Right now”) |
 | `norcalcarbmobile-prod` | Empty Bryan / Norcal account | **Cutover target.** `wrangler.prod-empty.toml` already declares custom domains for `norcalcarbmobile.com` + `www` — a GO deploy can attach production hostnames on that account. That is **not** “staging-only,” and it is also **not** proof cutover finished: nameservers, zone Active, and Gillis detach still decide what customers hit |
 
-**Cutover + routing checks before “site updated” (order matches account-split C→D)**
+**Cutover + routing checks before “site updated” (order matches account-split B→C→D)**
 
-1. Empty-account zone Active for `norcalcarbmobile.com` (+ www)  
-2. Secrets `CF_GROK_KEY_NCM` + `NORCAL_PROD_CF_ACCOUNT_ID` set (never Gillis id)  
-3. Deploy `norcalcarbmobile-prod` with Bryan `GO` (uses `wrangler.prod-empty.toml` — **during** cutover, not after)  
-4. Point nameservers / routes so apex serves the empty Worker  
-5. **Browser-prove** apex + www return HTTP 200 from the empty-account Worker (real browser, not bot curl alone)  
-6. **Only then** on Gillis: remove custom domains norcalcarbmobile.com / www from `norcal-squarespace-updates-gillis` (account-split D: detach after empty is live 200)  
-7. Final post-detach browser check: apex + `/blog` share links still good  
+1. **B — zone:** Empty CF dashboard → Add site `norcalcarbmobile.com` (+ www)  
+2. **B — DNS:** At the registrar, set nameservers to the empty account’s NS (or transfer the zone). **Do this before Worker deploy** — `wrangler.prod-empty.toml` custom domains need the zone Active on that account  
+3. **B — wait:** Zone status **Active** on the empty account  
+4. **C — secrets:** `CF_GROK_KEY_NCM` + `NORCAL_PROD_CF_ACCOUNT_ID` set (never Gillis id)  
+5. **C — deploy:** `norcalcarbmobile-prod` with Bryan `GO` (`wrangler.prod-empty.toml` — **during** cutover; attaches apex/www on the empty account)  
+6. **Prove:** Browser-check apex + www return HTTP **200** from the empty-account Worker (real browser, not bot curl alone)  
+7. **D — detach:** **Only after step 6** on Gillis: remove custom domains norcalcarbmobile.com / www from `norcal-squarespace-updates-gillis`  
+8. **Prove again:** Post-detach browser check — apex + `/blog` share links (portal + a post’s `ncm-share-row`) still good  
 
-Until steps 1–5 prove empty is healthy, do **not** detach Gillis and do **not** declare the customer site updated — even if `norcalcarbmobile-prod` already deployed.
+Until steps 1–6 prove empty is healthy, do **not** detach Gillis and do **not** declare the customer site updated — even if `norcalcarbmobile-prod` already deployed.
 
 ---
 
@@ -184,8 +185,9 @@ Skill / channel: **`/agent-sdk-github`** (`githubChannel` + `cursorAccount` + `s
 - [x] Codex code review on #205 — completed, no findings  
 - [x] Copilot on #205 — two highs; answered (auto-deploy-before-merge; cutover-before-apex)  
 - [x] Codex on #255 — completed, no findings  
-- [x] Bugbot on #255 — ran; validator cleared standing findings (re-run after this push if needed)  
-- [x] Copilot on #255 mediums — empty-domain effects, detach-after-200 order, deploy-during-cutover wording  
+- [x] Bugbot on #255 (`5a503bc`) — validator cleared standing findings  
+- [x] Bugbot on #255 (`6ef270e`) — cutover B→C→D order fixed (zone/NS Active before deploy)  
+- [x] Copilot on #255 mediums — empty-domain effects, detach-after-200, deploy-during-cutover  
 - [ ] Owner merge only after Step 0 (`auto-deploy OFF`) confirmed in dashboard  
 - [ ] Handoff never allows agent → apex  
 - [ ] Step 0 auto-deploy OFF required before merge  
