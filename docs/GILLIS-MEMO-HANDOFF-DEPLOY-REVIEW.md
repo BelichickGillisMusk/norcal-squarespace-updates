@@ -76,7 +76,7 @@ Per `docs/CLOUDFLARE-ACCOUNT-SPLIT.md` and `docs/GITHUB-TEST-NOT-DEPLOY.md` (aut
 7. **D — detach:** **Only after step 6** on Gillis: remove custom domains norcalcarbmobile.com / www from `norcal-squarespace-updates-gillis`  
 8. **Prove again:** Post-detach browser check — apex + `/blog` share links (portal + a post’s `ncm-share-row`) still good  
 
-Until steps 1–6 prove empty is healthy, do **not** detach Gillis and do **not** declare the customer site updated — even if `norcalcarbmobile-prod` already deployed.
+Until steps **1–8** are done (empty healthy **and** Gillis detached **and** post-detach check), do **not** declare the customer site updated — even if `norcalcarbmobile-prod` already deployed. Do **not** run step 7 (Gillis detach) until step 6 proves empty HTTP 200.
 
 ---
 
