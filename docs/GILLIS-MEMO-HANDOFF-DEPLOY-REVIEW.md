@@ -187,6 +187,7 @@ Skill / channel: **`/agent-sdk-github`** (`githubChannel` + `cursorAccount` + `s
 - [x] Codex on #255 — completed, no findings  
 - [x] Bugbot on #255 (`5a503bc`) — validator cleared standing findings  
 - [x] Bugbot on #255 (`6ef270e`) — cutover B→C→D order fixed (zone/NS Active before deploy)  
+- [x] Bugbot on #255 (`908ba13`) — **CLEAN** (no bugs); apex-updated requires steps 1–8  
 - [x] Copilot on #255 mediums — empty-domain effects, detach-after-200, deploy-during-cutover  
 - [ ] Owner merge only after Step 0 (`auto-deploy OFF`) confirmed in dashboard  
 - [ ] Handoff never allows agent → apex  
