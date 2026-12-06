@@ -16,7 +16,7 @@
   <meta name="twitter:image" content="https://norcalcarbmobile.com/assets/img/norcal-carb-mobile-logo-web-512x512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=20261006-open">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261129-check">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -50,9 +50,9 @@
       <a class="navlink" href="/pricing">Pricing</a>
       <a class="navlink" href="/areas">Areas</a>
       <a class="navlink" href="/faq">FAQ</a>
+      <a class="navlink" href="/check">Check VIN</a>
       <a class="navlink" href="/blog">Blog</a>
       <a class="navlink" href="/contact">Contact</a>
-      <a class="navlink" href="https://ncm-apparel.fsu9913.chatgpt.site/shop.html">Shop</a>
       <span class="header-cta">
         <a class="btn btn-book" href="tel:+19168904427">Call (916) 890-4427</a>
         <a class="btn btn-call" href="/contact">Book online</a>
@@ -65,11 +65,13 @@
 
 <main id="main">
 
+  <div class="home-stack">
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div class="hero-copy">
       <p class="hero-kicker" style="margin:0 0 4px;font-weight:700">Rain, sleet, or snow, we come to you</p>
-      <p class="hero-kicker" style="margin:0 0 12px"><a href="https://maps.google.com/?cid=16019693078134296096" target="_blank" rel="noreferrer">★★★★★ Google 5-star, 34 reviews</a></p>
+      <p class="hero-kicker" style="margin:0 0 4px"><a href="https://maps.google.com/?cid=16019693078134296096" target="_blank" rel="noreferrer">★★★★★ Google 5-star, 36 reviews</a></p>
+      <p class="hero-review-snippet" style="margin:0 0 12px;font-size:.95rem;line-height:1.45">“Called NorCal for my motorhome test in Novato. Easy communication, and we got the CARB compliance done in my driveway before 9am.” — <a href="https://maps.google.com/?cid=16019693078134296096" target="_blank" rel="noreferrer">Thad, Google review</a></p>
       <h1>Mobile Clean Truck Check — <span>we come to your yard</span></h1>
       <p class="lede">OBD is $75. OVI is $199. We test at your yard in Northern California. Call once — we schedule, arrive, test, and handle the paperwork.</p>
       <div class="hero-cta">
@@ -77,22 +79,16 @@
         <a class="btn btn-ghost btn-lg" href="/contact">Request a callback</a>
         <a class="btn btn-ghost btn-lg" href="/pricing">See pricing</a>
       </div>
-      </div>
-      <div class="hero-map">
-          <a href="/areas" aria-label="Explore Northern California service areas"><img src="/assets/img/coverage-map-v2.png" width="1126" height="1200" alt="NorCal CARB Mobile coverage — Northern California, from Redding to San Jose" loading="eager" decoding="async" fetchpriority="high"></a>
-          <p class="center" style="margin:12px 0 8px"><a href="/areas"><strong>Explore real field routes →</strong></a></p>
-          <div class="route-chips" aria-label="Where we test"><span>Chico</span><span>Wine Country</span><span>Sonora</span><span>Porterville</span><span>San Diego County</span></div>
+      <p class="hero-price-strip" aria-label="Published rates"><span>OBD $75</span><span>OVI $199</span></p>
+      <form class="vin-widget" action="/check" method="get">
+        <h2>Free CARB VIN Compliance Check</h2>
+        <p>Look up live Clean Truck Check vehicle system status, then book a mobile test if you are due.</p>
+        <div class="vin-widget-row">
+          <label class="skip" for="home-vin">VIN</label>
+          <input id="home-vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" minlength="17" spellcheck="false" placeholder="17-character VIN" aria-label="17-character VIN" required>
+          <button class="btn btn-primary" type="submit">Check VIN</button>
         </div>
-    </div>
-  </section>
-
-  <section class="soft" id="carb-life" aria-labelledby="carb-life-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">CARB-LIFE</p>
-        <h2 id="carb-life-heading">See us in the field</h2>
-        <p>A short from the yard — trucks, the test, and the road. This is NorCal work. The official CARB 5-day pass how-to stays in its own section.</p>
-        <p><a href="/videos">Watch our field videos</a></p>
+      </form>
       </div>
     </div>
   </section>
@@ -135,6 +131,29 @@
     </div>
   </section>
 
+  <section class="hero-map-band" id="where-we-test" aria-labelledby="where-we-test-heading">
+    <div class="wrap">
+      <div class="hero-map">
+          <h2 id="where-we-test-heading" class="skip">Where we test</h2>
+          <a href="/areas" aria-label="Explore Northern California service areas"><picture><source srcset="/assets/img/coverage-map-v2.webp" type="image/webp"><img src="/assets/img/coverage-map-v2.png" width="1126" height="1200" alt="NorCal CARB Mobile coverage — Northern California, from Redding to San Jose" loading="eager" decoding="async" fetchpriority="high"></picture></a>
+          <p class="center" style="margin:12px 0 8px"><a href="/areas"><strong>Explore real field routes →</strong></a></p>
+          <div class="route-chips" aria-label="Where we test"><span>Chico</span><span>Wine Country</span><span>Sonora</span><span>Porterville</span><span>San Diego County</span></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="soft" id="carb-life" aria-labelledby="carb-life-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">CARB-LIFE</p>
+        <h2 id="carb-life-heading">See us in the field</h2>
+        <p>A short from the yard — trucks, the test, and the road. This is NorCal work. The official CARB 5-day pass how-to stays in its own section.</p>
+        <p><a href="/videos">Watch our field videos</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="soft" id="how">
     <div class="wrap">
       <div class="section-head"><h2>How mobile testing works</h2><p>Three steps and you're compliant — usually within the week.</p></div>
@@ -148,13 +167,13 @@
 
   <section id="reviews">
     <div class="wrap">
-      <div class="section-head"><h2>Trusted by NorCal fleets</h2><p><span class="stars" style="color:var(--gold)">★★★★★</span> 5.0 stars · 34 Google reviews</p></div>
+      <div class="section-head"><h2>Trusted by NorCal fleets</h2><p><span class="stars" style="color:var(--gold)">★★★★★</span> 5.0 stars · 36 Google reviews</p></div>
       <div class="grid grid-3">
         <blockquote class="card quote"><span class="stars">★★★★★</span>“Tested all six trucks in under two hours. Very professional.”<cite>— Google review</cite></blockquote>
         <blockquote class="card quote"><span class="stars">★★★★★</span>“Fair price, no upselling, no waiting.”<cite>— Google review</cite></blockquote>
         <blockquote class="card quote"><span class="stars">★★★★★</span>“Came out on a Saturday before our DMV deadline. Highly recommend.”<cite>— Google review</cite></blockquote>
       </div>
-      <p class="center" style="margin-top:26px"><a class="btn btn-ghost" href="/reviews">★ Read all 34 reviews on Google</a></p>
+      <p class="center" style="margin-top:26px"><a class="btn btn-ghost" href="/reviews">★ Read all 36 reviews on Google</a></p>
     </div>
   </section>
 
@@ -165,7 +184,7 @@
         <p>Guides, corridors, and fleet notes — designed as a real portal, not a dump of posts.</p>
       </div>
       <p><a class="btn btn-primary" href="/blog">Open the blog portal</a>
-      <a class="btn btn-ghost" href="/clean-truck-check-blog/complete-guide-to-californias-carb-clean-truck-check-program">Start with the CTC guide</a></p>
+      <a class="btn btn-ghost" href="/clean-truck-check-blog/complete-guide-to-californias-carb-clean-truck-check-program">Start with the Clean Truck Check guide</a></p>
     </div>
   </section>
 
@@ -178,12 +197,12 @@
         </div>
         <ul style="margin:0 0 16px;padding-left:1.2rem;color:var(--ink);line-height:1.55">
           <li><strong>Once per VIN per calendar year</strong> · five consecutive calendar days</li>
-          <li>Request through <strong>CTC-VIS</strong> (CARB’s portal) — keep approval in the truck</li>
+          <li>Request through <strong>Clean Truck Check vehicle system</strong> (CARB’s portal) — keep approval in the truck</li>
           <li>Does <strong>not</strong> make the truck fully “compliant” long-term · still need your real OBD/OVI when due</li>
         </ul>
         <div class="hero-cta" style="margin-top:0">
           <a class="btn btn-primary btn-lg" href="https://ww2.arb.ca.gov/resources/fact-sheets/five-day-pass-request" target="_blank" rel="noopener">CARB 5-day pass fact sheet →</a>
-          <a class="btn btn-ghost btn-lg" href="https://cleantruckcheck.arb.ca.gov/" target="_blank" rel="noopener">Open CTC-VIS portal</a>
+          <a class="btn btn-ghost btn-lg" href="https://cleantruckcheck.arb.ca.gov/" target="_blank" rel="noopener">Open the Clean Truck Check portal</a>
           <a class="btn btn-ghost btn-lg" href="https://www.youtube.com/watch?v=tJ78m6VYhX8" target="_blank" rel="noopener">CARB how-to video</a>
         </div>
         <p style="margin:16px 0 0;color:var(--muted);font-size:.92rem">Need the actual test after the pass? We come to your yard — <a href="tel:+19168904427">(916) 890-4427</a> · OBD $75 · OVI $199.</p>
@@ -195,10 +214,28 @@
     <div class="wrap">
       <div class="card" style="border-color:var(--navy)">
         <h2>Rather not deal with CARB at all?</h2>
-        <p><strong>NorCal Family — Full Care.</strong> We register vehicles, watch CTC-VIS deadlines, remind you, and run mobile tests.</p>
-        <p><strong>CARB annual fee</strong> (CTC-VIS, per vehicle) <strong>+ $40/year</strong> to us. Testing still OBD $75 · OVI $199 · Motorhome $99/$229 per visit.</p>
+        <p><strong>NorCal Family — Full Care.</strong> We register vehicles, watch Clean Truck Check deadlines, remind you, and run mobile tests.</p>
+        <p><strong>CARB annual fee</strong> (in the Clean Truck Check vehicle system, per vehicle) <strong>+ $40/year</strong> to us. Testing still OBD $75 · OVI $199 · Motorhome $99/$229 per visit.</p>
         <a class="btn btn-primary" href="tel:+19168904427">Call about Full Care</a>
       </div>
+    </div>
+  </section>
+
+  <section class="soft" id="ovi-rancho-cordova">
+    <div class="wrap">
+      <a href="/blog/ovi-smoke-test-rancho-cordova">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/ovi-rancho-cordova-wager-6500-preview.webp">
+          <img src="/assets/img/ovi-rancho-cordova-wager-6500-preview.jpg" alt="Wager 6500 digital smoke meter set up for a mobile OVI smoke opacity test at a Jackson Road yard near Rancho Cordova" width="1040" height="1387" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block">
+        </picture>
+      </a>
+      <p style="margin-top:18px">OVI smoke testing near Rancho Cordova with our Wager 6500 digital smoke meter. Mobile OVI $199, OBD $75 per truck. <a href="/blog/ovi-smoke-test-rancho-cordova">Read more</a></p>
+      <p>
+        <a href="https://www.youtube.com/@norcalcarbmobile" target="_blank" rel="noopener">YouTube</a>
+        · <a href="https://www.facebook.com/carbcleantruckcheck/" target="_blank" rel="noopener">Facebook</a>
+        · <a href="https://x.com/norcalcrbmbl" target="_blank" rel="noopener">X</a>
+        · <a href="https://www.instagram.com/carb.mobiletruckcheck/" target="_blank" rel="noopener">Instagram</a>
+      </p>
     </div>
   </section>
 
@@ -246,22 +283,22 @@
         <h4>Areas &amp; Reviews</h4>
         <p class="muted">Northern California · Sacramento, Stockton, Bay Area</p>
         <p><a href="/reviews">Google Business Profile</a></p>
-        <p><a href="/blog">Blog portal</a> · <a href="/for-clients">Share with fleet</a> · <a href="/#five-day-pass">CARB 5-day pass</a></p>
+        <p><a href="/blog">Blog portal</a> · <a href="/check">Check VIN</a> · <a href="/for-clients">Share with fleet</a> · <a href="/#five-day-pass">CARB 5-day pass</a></p>
       </div>
     </div>
     <p class="center" style="margin:0 0 16px;color:rgba(255,255,255,.55);font-size:.82rem;font-style:italic">Pricing subject to change.</p>
     <div class="social" aria-label="Follow NorCal CARB Mobile">
       <a href="https://www.facebook.com/carbcleantruckcheck/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 22v-8h2.7l.4-3H13V9.2c0-.9.3-1.5 1.6-1.5H16V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9V11H7.5v3H10v8h3z"/></svg></a>
       <a href="https://www.instagram.com/carb.mobiletruckcheck/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
-      <a href="https://x.com/carbcleantruck" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23 22h-6.6l-5.2-6.8L5.2 22H2l7.8-8.9L1.5 2h6.8l4.7 6.2L18.9 2zm-2.3 18h1.8L7.5 3.8H5.6L16.6 20z"/></svg></a>
+      <a href="https://x.com/norcalcrbmbl" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23 22h-6.6l-5.2-6.8L5.2 22H2l7.8-8.9L1.5 2h6.8l4.7 6.2L18.9 2zm-2.3 18h1.8L7.5 3.8H5.6L16.6 20z"/></svg></a>
       <a href="https://www.youtube.com/@CARBCLEANTRUCKMOBILE" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7c-.2-.8-.9-1.5-1.7-1.7C19.4 5.2 12 5.2 12 5.2s-7.4 0-8.9.4c-.8.2-1.5.9-1.7 1.7C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.8.9 1.5 1.7 1.7 1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.7.4-4.7zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
       <a href="/reviews" aria-label="Google Business Profile" title="Google Business Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg></a>
-      <a class="reviews-pill" href="/reviews" title="Read our Google reviews">★ 5.0 · 34 on Google</a>
+      <a class="reviews-pill" href="/reviews" title="Read our Google reviews">★ 5.0 · 36 on Google</a>
     </div>
     <p class="center muted" style="margin:0 0 14px">Owned and operated by NorCal CARB Mobile LLC · CARB tester ID IF530523</p>
     <div class="foot-bottom">
       <span>&copy; 2026 NorCal CARB Mobile LLC — CARB Clean Truck Check J1667</span>
-      <span><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/pricing">Pricing</a> · <a href="/areas">Areas</a> · <a href="/faq">FAQ</a> · <a href="/blog">Blog</a> · <a href="/contact">Contact</a> · <a href="https://ncm-apparel.fsu9913.chatgpt.site/shop.html">Shop</a> · <a href="/testing-terms">Privacy Policy</a> · <a href="/testing-terms">Terms</a></span>
+      <span><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/pricing">Pricing</a> · <a href="/areas">Areas</a> · <a href="/faq">FAQ</a> · <a href="/check">Check VIN</a> · <a href="/blog">Blog</a> · <a href="/contact">Contact</a> · <a href="/testing-terms">Privacy Policy</a> · <a href="/testing-terms">Terms</a></span>
     </div>
   </div>
 </footer>

@@ -21,8 +21,18 @@ import { EmailMessage } from 'cloudflare:email';
 import { LEGACY_BLOG_SLUGS, LEGACY_BLOG_FALLBACKS } from './blog-redirects.js';
 import { handleContact } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
+import { applyBlogFollow } from './blog-follow.js';
+import { applyGbpReviews, isAreaPagePath } from './gbp-reviews.js';
+import { handleVinCheck } from './vin-check.js';
+import { applySearch, handleClicksApi, handleGoRoute, maybeTrackPageView } from './bait-clicks.js';
+
+/** IndexNow key file — served at /{key}.txt as text/plain (also in site/). */
+const INDEXNOW_KEY = 'f9de6944dc9510491a879686390625aa';
+const INDEXNOW_PATH = `/${INDEXNOW_KEY}.txt`;
 
 const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=16019693078134296096';
+// Final Google Maps URL for the /reviews redirects, so the browser skips Google's own 302 hop.
+const GOOGLE_REVIEWS_REDIRECT = 'https://www.google.com/maps?cid=16019693078134296096';
 
 const LOGO_URL = 'https://norcalcarbmobile.com/assets/img/ncm-logo.png';
 const OG_IMAGE_URL = 'https://norcalcarbmobile.com/assets/img/norcal-carb-mobile-logo-web-512x512.png';
@@ -152,8 +162,8 @@ function schemaTag(pageUrl) {
         sameAs: [
           'https://www.facebook.com/carbcleantruckcheck/',
           'https://www.instagram.com/carb.mobiletruckcheck/',
-          'https://x.com/carbcleantruck',
-          'https://www.youtube.com/@CARBCLEANTRUCKMOBILE',
+          'https://x.com/norcalcrbmbl',
+          'https://www.youtube.com/@norcalcarbmobile',
           GOOGLE_REVIEWS_URL
         ]
       },
@@ -181,9 +191,9 @@ function schemaTag(pageUrl) {
  */
 const REDIRECTS = {
   // → external Google Business Profile / reviews
-  '/reviews': GOOGLE_REVIEWS_URL,
-  '/google': GOOGLE_REVIEWS_URL,
-  '/leave-review': GOOGLE_REVIEWS_URL,
+  '/reviews': GOOGLE_REVIEWS_REDIRECT,
+  '/google': GOOGLE_REVIEWS_REDIRECT,
+  '/leave-review': GOOGLE_REVIEWS_REDIRECT,
 
   // → homepage
   '/carb-services': '/',
@@ -408,8 +418,8 @@ function resolveRedirect(pathname, search = '') {
     REDIRECTS[clean] ||
     legacyBlogTarget(clean) ||
     serviceLocationsTarget(clean);
-  if (target && target !== pathname) return target;
-  if (clean !== pathname) return clean + (search || '');
+  if (target && target !== pathname) return applySearch(target, search);
+  if (clean !== pathname) return applySearch(clean, search);
   return null;
 }
 
@@ -422,7 +432,7 @@ function notFound(res) {
 const ALIAS_DOMAINS = ['mobileovitest.com', 'www.mobileovitest.com'];
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // Redirect alias domains to the canonical domain
@@ -435,10 +445,28 @@ export default {
       });
     }
 
+    if (url.pathname === INDEXNOW_PATH) {
+      return new Response(INDEXNOW_KEY, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
+
     if (url.pathname === '/api/contact') {
       if (request.method === 'POST') return handleContact(request, env, EmailMessage);
       return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
     }
+    if (url.pathname === '/api/vin-check') {
+      return handleVinCheck(request);
+    }
+    if (url.pathname === '/api/analytics/clicks' || url.pathname === '/api/analytics/clicks/') {
+      return handleClicksApi(request, env);
+    }
+    const goRes = handleGoRoute(request, env, ctx);
+    if (goRes) return goRes;
     // Old Squarespace URLs, legacy blog paths, and canonical-path normalization
     // (.html, /index.html, trailing slash). All 301s, one hop, before assets.
     // /api/* is left alone so the contact handler and any future API routes
@@ -453,6 +481,8 @@ export default {
       }
     }
 
+    maybeTrackPageView(request, env, ctx);
+
     // Everything else → static assets; inject branding, schema, and CF Web Analytics.
     // /404 is a real file, so html_handling would answer it with 200. Force 404.
     // Unknown paths already come back as 404 via not_found_handling=404-page.
@@ -461,7 +491,7 @@ export default {
     const force404 = canonicalPath(url.pathname) === '/404' || assetRes.status === 404;
     if (!ct.includes('text/html')) return force404 ? notFound(assetRes) : assetRes;
     const isContact = canonicalPath(url.pathname) === '/contact';
-    // Blog posts: share row (Facebook, X, LinkedIn, text, copy link) + per-post og:image.
+    // Blog posts: share row + follow callout (YouTube / Facebook / X) + per-post og:image.
     let headTags = BRANDING_TAGS;
     if (!force404 && assetRes.status === 200 && isBlogPostPath(canonicalPath(url.pathname))) {
       const post = applyBlogShare(
@@ -469,9 +499,18 @@ export default {
         `https://norcalcarbmobile.com${canonicalPath(url.pathname)}`,
       );
       if (post.applied) headTags = POST_ICON_TAGS + post.headTags;
+      // Google reviews block first, so the follow band lands right after it (reviews, follow, CTA).
+      const reviewed = applyGbpReviews(post.html, canonicalPath(url.pathname));
+      const followed = applyBlogFollow(reviewed.html);
       const headers = new Headers(assetRes.headers);
       headers.delete('content-length');
-      assetRes = new Response(post.html, { status: assetRes.status, headers });
+      assetRes = new Response(followed.html, { status: assetRes.status, headers });
+    } else if (!force404 && assetRes.status === 200 && isAreaPagePath(canonicalPath(url.pathname))) {
+      // Area pages: Google reviews block + links to the blogs that cover the area.
+      const reviewed = applyGbpReviews(await assetRes.text(), canonicalPath(url.pathname));
+      const headers = new Headers(assetRes.headers);
+      headers.delete('content-length');
+      assetRes = new Response(reviewed.html, { status: assetRes.status, headers });
     }
     const page = new HTMLRewriter()
       .on('head', {

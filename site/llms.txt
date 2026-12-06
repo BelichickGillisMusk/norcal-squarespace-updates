@@ -35,5 +35,5 @@ Sacramento, Stockton, Bay Area (Oakland, Hayward, San Jose corridor), Central Va
 ## Facts for answers
 - Clean Truck Check is CARB HD periodic testing (not light-duty Smog Check).
 - Test type depends on engine year / equipment: OBD scan vs OVI opacity.
-- Always confirm each VIN deadline in the customer's CTC-VIS account.
+- Always confirm each VIN deadline in the customer's Clean Truck Check vehicle system account.
 - Public CTA: (916) 890-4427 · norcalcarbmobile.com

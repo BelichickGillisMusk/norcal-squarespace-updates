@@ -1,6 +1,103 @@
+## 2026-11-30 — Rancho Cordova photo compress (PR only, Dec 1 bundle with #249)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** Ships in the Dec 1 bundle with PR #249.
+
+- Homepage `#ovi-rancho-cordova`: one compressed preview (`ovi-rancho-cordova-wager-6500-preview.webp` / JPEG fallback, 1040×1387, `loading="lazy"` `decoding="async"`) plus a link to `/blog/ovi-smoke-test-rancho-cordova`. The second photo is removed from the teaser. Alt: `Wager 6500 digital smoke meter set up for a mobile OVI smoke opacity test at a Jackson Road yard near Rancho Cordova`. Nothing above the fold was changed.
+- Site lock: `config/site-template-lock.json` version `2026-11-30.4`; refreshed sha256 for `site/index.html` only. Other protected hashes unchanged.
+- Blog post `site/blog/ovi-smoke-test-rancho-cordova.html` is not edited (PR #249 owns copy/alts). Image files `ovi-rancho-cordova-wager-6500.jpg` and `ovi-rancho-cordova-cummins-x15.jpg` are recompressed in place at the same dimensions (1200×1600 and 1600×1200). Meter photo orientation is unchanged (upright portrait).
+- Rancho Cordova area page `/carb-test-near-me-rancho-cordova`: field-stop photo swapped to a compressed 1040×1387 WebP/JPEG preview with explicit width/height; original alt kept. Shared original `/jobsite/2025-07-09-1.jpg` is left in place for other posts.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199. No Bryan/Gillis names.
+
+## 2026-11-30 — X handle, Full Care copy, IndexNow key (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** Workers Builds deploys from main after owner merge.
+
+- Live X profile is `https://x.com/norcalcrbmbl`. Replaced `x.com/carbcleantruck` and `twitter.com/carbcleantruck` in `site/`, Worker schema `sameAs`, and the Squarespace schema template. Facebook `facebook.com/carbcleantruckcheck`, Instagram `carb.mobiletruckcheck`, and `carbcleantruckcheck.app` unchanged. Watch & Follow bands already used norcalcrbmbl.
+- Homepage Full Care (`#fullcare`) and other customer-visible `CTC` / `CTC-VIS` copy under `site/` now use “Clean Truck Check” / “Clean Truck Check vehicle system”. URL slugs and image filenames left as-is.
+- IndexNow key file `site/f9de6944dc9510491a879686390625aa.txt` (content is the key). Worker answers `GET /f9de6944dc9510491a879686390625aa.txt` with 200 `text/plain` before asset routing.
+- Phone stays `(916) 890-4427`. `config/site-template-lock.json` version `2026-11-30.3`; refreshed sha256 for `site/index.html`.
+
+## 2026-11-30 — Homepage bottom teaser for Rancho Cordova OVI post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** Separate commit from the blog post.
+
+- Added `#ovi-rancho-cordova` in the bottom half of `site/index.html` only (after Full Care, before the closing CTA). Hero / call / book above the fold unchanged.
+- Teaser copy: `OVI smoke testing in Rancho Cordova with our Wager 6500 digital smoke meter. Mobile OVI $199, OBD $75 per truck. Read more` with Read more → `/blog/ovi-smoke-test-rancho-cordova`. Four social links (YouTube, Facebook, X, Instagram).
+- Site-lock `site/index.html` hash refreshed; version `2026-11-30.2`.
+
+## 2026-11-30 — Rancho Cordova OVI smoke-test blog post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/blog/ovi-smoke-test-rancho-cordova`: mobile OVI with Wager 6500 at the yard. Canary phrase `Folsom-side snap-and-read stop` is in the body.
+- Photos: `site/assets/img/ovi-rancho-cordova-wager-6500.jpg` (EXIF orientation baked with `exif_transpose`, no extra rotate) and `site/assets/img/ovi-rancho-cordova-cummins-x15.jpg` (X15 100th Anniversary Edition; not framed as an OVI truck). EXIF GPS/camera stripped; owner copyright kept.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199 · Motorhome $99/$229. Testers submit; CARB issues compliance status. No CTC in customer copy.
+- In-body links: `/contact`, `/check`, `/carb-test-near-me-rancho-cordova`, and `https://carbcleantruckcheck.app`. Watch & Follow band matches PR #246.
+- Sitemap + blog index cards updated (79 articles). `POST_LANDERS` maps the slug to the Rancho Cordova lander.
+- Site lock: `site/assets/styles.css` hash in `config/site-template-lock.json` updated to the PR #246 file (follow-band CSS). Homepage Rancho Cordova teaser is a separate commit with an index.html lock bump.
+- No IndexNow key/script in this repo. After deploy, ping IndexNow for `https://norcalcarbmobile.com/blog/ovi-smoke-test-rancho-cordova`.
+- In-body social links include YouTube, Facebook, X (`x.com/carbcleantruck`), and Instagram, plus the PR #246 Watch & Follow band (`x.com/norcalcrbmbl`). Favorite-stop copy names Players Sports Pub & Grill as a weekend Fair Oaks lunch.
+
+## 2026-11-30 — Vintage 1960s rock tour bus Clean Truck Check blog post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/clean-truck-check-blog/would-1960s-rock-tour-bus-pass-carb-clean-truck-check`: generic vintage diesel coach hook (no band, tour, personal, or customer names).
+- Phone stays `(916) 890-4427`. Prices stay Motorhome OBD $99 / OVI $229 · Commercial OBD $75 / OVI $199. `$0 travel in zone`. Weekends available. Testers submit; CARB issues compliance status.
+- Photo is existing `site/assets/img/empty-motorhome-parked.jpg` (empty motorhome, no customer marks). Canary phrase `vintage-bus driveway opacity run` is in the body.
+- Sitemap + blog index cards updated (78 articles). Worker `LEGACY_BLOG_SLUGS` includes the new slug so the path is served instead of 301ing to `/blog`.
+- `site/index.html` not touched.
+
+## 2026-11-30 — COMPLIANT by NorCal CARB Mobile blog post (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- New post at `/clean-truck-check-blog/compliant-by-norcal-carb-mobile`: design-preview merch + mobile Clean Truck Check copy. No buy buttons, size charts, retail prices, or shop links.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199 · Motorhome $99/$229. `$0 travel in zone`. Weekends available. Testers submit; CARB issues certificates.
+- Yard photo is existing `site/jobsite/2025-07-09-1.jpg` (company marks already blurred). Canary phrase `clean-hood yard-line check` is in the body.
+- Sitemap + blog index cards updated (77 articles). Worker `LEGACY_BLOG_SLUGS` includes the new slug so the path is served instead of 301ing to `/blog`.
+- `site/index.html` not touched.
+
+## 2026-11-30 — Live email sales-bait click tracking (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- Worker binds KV `BAIT_CLICKS` (`425f6c0953314f9aaf38d0df14f808e1`). GET pages with `bait` / `dept` / `camp` / `utm_campaign` and `/go/<slug>` 302s log via `ctx.waitUntil` (no PII; scanners split from humans).
+- `/go/oakland` and `/go/oakland-vin` land on live `/carb-test-near-me-oakland` with tracking query preserved. `/go/book` lands on `/contact`. Town slugs: sacramento, hayward, stockton, sanjose, sf, fairfield, tracy, lodi.
+- Worker 301s (including `/oakland-mobile-carb-test` and `/book`) keep `?dept=&city=&camp=&bait=` instead of dropping them.
+- Stats: `GET /api/analytics/clicks`. Oakland town copy adds `$0 travel in zone`, weekends, `/check` CTA. Phone stays `(916) 890-4427`.
+
+## 2026-11-29 — Homepage map below mobile CTA + free /check VIN lookup
+
+**PR only — do not merge from this agent. Do not wrangler deploy.**
+
+- Homepage document order is now headline / Call & Book / OBD $75 · OVI $199 / VIN widget / pricing cards, then the “Where we test” route map. Desktop keeps copy beside the map via `.home-stack` grid. Map CSS still uses `aspect-ratio: 2160/2700`, `height: auto`, `object-fit: contain`.
+- New public tool at `/check` (`site/check.html`). Worker `GET /api/vin-check?vin=` looks up CARB CTC-VIS, parses Vehicle Compliance Status, rate-limits per IP, and caches successful lookups for 5 minutes. `/check.html` still 301s to `/check`. Sitemap loc added.
+- Phone stays `(916) 890-4427`. Prices stay OBD $75 · OVI $199 · Motorhome $99/$229. Testers submit results; CARB issues compliance certificates.
+- Homepage and `/check` stylesheet URLs are `/assets/styles.css?v=20261129-check` so returning browsers pick up the new layout (assets are `immutable` for a year).
+- `config/site-template-lock.json` version `2026-11-29.2`; refreshed sha256 for `site/index.html` and `site/assets/styles.css`.
+
+## 2026-11-28 — Replace coverage/route map with “Where we test” route map
+
+- Replaced `site/assets/img/coverage-map-v2.png` and `coverage-map-v2.webp` with the Nov 8, 2026 “NorCal CARB Mobile · Where we test” route map (2160×2700; 224 tested jobs · 84 ZIP codes; OUR ROUTES legend; Bay Area · Sacramento · Valley inset).
+- CSS: hero and areas coverage panel use `height: auto`, `object-fit: contain`, and the map’s 2160/2700 aspect ratio so the new portrait map is not stretched or cropped. Contact map frame no longer uses the old Bay Area zoom crop.
+- `site/areas.html` and `site/contact.html` width/height/alt updated for the new map. The Stockton card thumbnail keeps the previous `coverage-map.png` so a 168px `object-fit: cover` strip does not crop the new map. `site/index.html` is unchanged (hash-locked); CSS handles the hero aspect ratio.
+- `config/site-template-lock.json` version `2026-11-28.1`; refreshed sha256 for `site/assets/styles.css` and `site/assets/img/coverage-map-v2.png`. Homepage HTML hash unchanged.
+
 # Change log — NorCal CARB Mobile agent runs
 
 Agents append timestamped entries below.
+
+---
+
+## 2026-11-23 — Homepage image compression + West Sac photo restore (PR only)
+
+**PR only — DO NOT MERGE from this agent. Do not wrangler deploy.** Owner GO on this PR also approves the new site-template lock hashes (version `2026-11-23.1`). Workers Builds deploys from main after owner merge.
+
+- Restored `site/assets/img/west-sacramento-yard-truck-cropped.jpg` from commit `864ae04` (188,736 bytes). West Sacramento lander comment is PHOTO READY; the photo section stays commented until a separate OK to show it.
+- Compressed locked assets: `ncm-logo.png` 1,078,023 → 35,095 bytes (288×288); `coverage-map-v2.png` 1,925,153 → 527,725 bytes (1000×1066). Added `coverage-map-v2.webp` 156,442 bytes. Filenames unchanged.
+- Homepage map line only: wrapped the existing eager `<img>` in `<picture>` with a WebP source. Slugs, hrefs, canonicals, copy, prices, and phone (916) 890-4427 unchanged.
+- `config/site-template-lock.json` version `2026-11-23.1`; refreshed sha256 for `site/index.html`, `site/assets/img/ncm-logo.png`, and `site/assets/img/coverage-map-v2.png`.
 
 ---
 

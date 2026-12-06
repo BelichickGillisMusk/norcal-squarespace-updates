@@ -24,6 +24,7 @@ export const LEGACY_BLOG_SLUGS = new Set([
   "clean-truck-check-info-blog",
   "clean-truck-check-what-california-fleet-owners-need-to-know-for-20242025",
   "complete-guide-to-californias-carb-clean-truck-check-program",
+  "compliant-by-norcal-carb-mobile",
   "everything-you-need-to-know-about-carb-compliance",
   "find-key-answers",
   "find-your-vehicles-test-group-engine-family-number-veci-label-for-j1667-smoke-opacity-testing",
@@ -67,6 +68,7 @@ export const LEGACY_BLOG_SLUGS = new Set([
   "when-every-minute-counts-how-norcal-carb-mobile-saved-banwait-truckings-deadline",
   "when-friday-deadline-pressure-hits-how-norcal-carb-mobile-kept-the-plaster-groups-f550-fleet-compliant",
   "woodland-agriculture-meets-carb-compliance",
+  "would-1960s-rock-tour-bus-pass-carb-clean-truck-check",
   "your-guide-to-carbs-deadlines-and-requirements-for-2025",
 ]);
 
