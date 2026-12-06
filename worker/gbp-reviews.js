@@ -81,7 +81,7 @@ export function reviewsBlockHtml(extraHtml = '') {
     <div class="wrap">
       <aside class="${GBP_MARK}" aria-label="Google reviews" style="${BOX_STYLE}">
         <p style="margin:0 0 4px;font-weight:700;font-size:1.05rem"><a href="${GBP_REVIEWS_URL}" target="_blank" rel="noopener" style="${LINK_STYLE}"><span style="color:#f5b301" aria-hidden="true">★</span> ${GBP_RATING} · ${GBP_REVIEW_COUNT} Google reviews</a></p>
-        <p style="margin:0;color:var(--muted,inherit);font-size:.92rem">Rated ${GBP_RATING} out of 5 by Northern California fleets on Google. <a href="${GBP_REVIEWS_URL}" target="_blank" rel="noopener" style="${LINK_STYLE}">Read the reviews</a>.</p>${extraHtml}
+        <p style="margin:0;color:var(--muted,inherit);font-size:.92rem">Rated ${GBP_RATING} out of 5 on Google by NorCal CARB Mobile customers. <a href="${GBP_REVIEWS_URL}" target="_blank" rel="noopener" style="${LINK_STYLE}">Read the reviews</a>.</p>${extraHtml}
       </aside>
     </div>
   </section>
