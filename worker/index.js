@@ -22,6 +22,7 @@ import { LEGACY_BLOG_SLUGS, LEGACY_BLOG_FALLBACKS } from './blog-redirects.js';
 import { handleContact } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
 import { applyBlogFollow } from './blog-follow.js';
+import { applyGbpReviews, isAreaPagePath } from './gbp-reviews.js';
 import { handleVinCheck } from './vin-check.js';
 import { applySearch, handleClicksApi, handleGoRoute, maybeTrackPageView } from './bait-clicks.js';
 
@@ -498,10 +499,18 @@ export default {
         `https://norcalcarbmobile.com${canonicalPath(url.pathname)}`,
       );
       if (post.applied) headTags = POST_ICON_TAGS + post.headTags;
-      const followed = applyBlogFollow(post.html);
+      // Google reviews block first, so the follow band lands right after it (reviews, follow, CTA).
+      const reviewed = applyGbpReviews(post.html, canonicalPath(url.pathname));
+      const followed = applyBlogFollow(reviewed.html);
       const headers = new Headers(assetRes.headers);
       headers.delete('content-length');
       assetRes = new Response(followed.html, { status: assetRes.status, headers });
+    } else if (!force404 && assetRes.status === 200 && isAreaPagePath(canonicalPath(url.pathname))) {
+      // Area pages: Google reviews block + links to the blogs that cover the area.
+      const reviewed = applyGbpReviews(await assetRes.text(), canonicalPath(url.pathname));
+      const headers = new Headers(assetRes.headers);
+      headers.delete('content-length');
+      assetRes = new Response(reviewed.html, { status: assetRes.status, headers });
     }
     const page = new HTMLRewriter()
       .on('head', {
