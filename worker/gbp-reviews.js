@@ -95,14 +95,12 @@ function relatedPostsHtml(html, path) {
   const items = posts
     .map((p) => `          <li><a href="${esc(p.path)}">${esc(p.title)}</a></li>`)
     .join('\n');
-  return `  <section class="${GBP_MARK}-notes" aria-label="Field notes for this area">
+  return `  <section class="${GBP_MARK}-notes" aria-label="Field notes for this area" style="padding:4px 0 8px">
     <div class="wrap">
-      <div style="max-width:760px;margin:0 auto;padding:0 0 8px">
-        <h2 style="font-size:1.15rem;margin:0 0 8px">More field notes for this area</h2>
-        <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+      <h2 style="font-size:1.15rem;margin:0 0 8px">More field notes for this area</h2>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
 ${items}
-        </ul>
-      </div>
+      </ul>
     </div>
   </section>
 `;
