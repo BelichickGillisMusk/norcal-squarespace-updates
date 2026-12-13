@@ -22,6 +22,7 @@ export const POST_LANDERS = {
   '2026-carb-testing-deadlines': { path: '/services', label: 'Clean Truck Check services' },
   'bayshore-sf-free-retest-ovi-wager-6500': { path: '/carb-test-near-me-san-francisco', label: 'San Francisco mobile CARB testing' },
   'carb-clean-truck-check': { path: '/services', label: 'Clean Truck Check services' },
+  'clean-truck-check-videos-tester-crew': { path: '/meet-the-testers', label: 'meet the testers' },
   'clean-truck-check-sacramento-construction-fleets': { path: '/sacramento-carb-testing', label: 'Sacramento mobile CARB testing' },
   'clean-truck-check-west-sacramento-elite-rentals': { path: '/carb-test-near-me-west-sacramento', label: 'West Sacramento mobile CARB testing' },
   'clear-dmv-hold-clean-truck-check-fast': { path: '/services', label: 'Clean Truck Check services' },
