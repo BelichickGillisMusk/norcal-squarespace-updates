@@ -100,11 +100,11 @@ a[href^="tel:"], a[href^="sms:"] {
   border-bottom: 1px solid rgba(255,255,255,.08);
   box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 8px 32px rgba(0,0,0,.25);
 }
-.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 152px; gap: 16px; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 0; gap: 10px; padding: 6px 0; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-logo,
 .ncm-mark {
-  display: block; width: 144px; height: 144px; border-radius: 8px;
+  display: block; width: 64px; height: 64px; border-radius: 8px;
   object-fit: contain; object-position: center;
   background: #012241; flex: 0 0 auto;
   box-shadow: 0 0 0 1px rgba(255,255,255,.12);
@@ -115,8 +115,9 @@ a[href^="tel:"], a[href^="sms:"] {
 .nav a.navlink { text-decoration: none; color: rgba(255,255,255,.92); font-weight: 600; font-size: 0.92rem; transition: color .15s ease; }
 .nav a.navlink:hover { color: #fff; }
 .header-cta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
-.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; color: #fff; }
 .menu-toggle svg { width: 24px; height: 24px; stroke: #fff; fill: none; }
+.menu-toggle svg path { stroke-width: 2.5; }
 
 /* ---------- NAP strip (always visible path to callback) ---------- */
 .nap-bar {
@@ -505,8 +506,7 @@ section.ncm-follow-band {
 }
 .mobile-callbar a { flex: 1 1 auto; min-width: 0; max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center; }
 
-@media (max-width: 860px) {
-  .grid-3, .grid-4, .grid-2, .contact-grid, .foot-grid { grid-template-columns: 1fr; }
+@media (max-width: 1100px) {
   .menu-toggle { display: block; }
   .nav .navlink { display: none; }
   .header-cta { display: none; }
@@ -522,6 +522,10 @@ section.ncm-follow-band {
   .nav.open .menu-toggle { position: absolute; top: -50px; right: 16px; z-index: 10; }
   .nav.open .header-cta { width: 100%; display: flex !important; flex-direction: column; gap: 10px; padding-top: 12px; }
   .nav.open .header-cta .btn { text-align: center; }
+  .nav.open .chrome-toggles { width: 100%; padding-top: 12px; }
+}
+@media (max-width: 860px) {
+  .grid-3, .grid-4, .grid-2, .contact-grid, .foot-grid { grid-template-columns: 1fr; }
   .hero { padding: 36px 0 32px; }
   .hero-cta { flex-direction: column; }
   .hero-cta .btn { text-align: center; }
@@ -711,12 +715,9 @@ html[data-theme="light"] body.contact-page a:hover { color: var(--green-deep); }
 .contact-page .field textarea { min-height: 120px; }
 
 @media (max-width: 860px) {
-  .brand-logo, .ncm-mark { width: 112px; height: 112px; }
-  .site-header .wrap { min-height: 120px; }
   .contact-page .site-header .wrap { flex-wrap: wrap; }
   .cred-lockup { width: 72px; }
   .contact-page .hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
-  .nav.open .chrome-toggles { width: 100%; padding-top: 12px; }
 }
 
 
