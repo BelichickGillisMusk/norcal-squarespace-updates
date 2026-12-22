@@ -19,7 +19,7 @@
 
 import { EmailMessage } from 'cloudflare:email';
 import { LEGACY_BLOG_SLUGS, LEGACY_BLOG_FALLBACKS } from './blog-redirects.js';
-import { handleContact } from './contact.js';
+import { handleContact, TURNSTILE_SITEKEY } from './contact.js';
 import { applyBlogShare, isBlogPostPath } from './blog-share.js';
 import { applyBlogFollow } from './blog-follow.js';
 import { applyGbpReviews, isAreaPagePath } from './gbp-reviews.js';
@@ -490,7 +490,23 @@ export default {
     const ct = assetRes.headers.get('content-type') || '';
     const force404 = canonicalPath(url.pathname) === '/404' || assetRes.status === 404;
     if (!ct.includes('text/html')) return force404 ? notFound(assetRes) : assetRes;
-    const isContact = canonicalPath(url.pathname) === '/contact';
+    const pathCanon = canonicalPath(url.pathname);
+    const isContact = pathCanon === '/contact';
+    const isContactFormPage = new Set([
+      '/contact',
+      '/pt40-carb-remote-near-me',
+      '/carb-obd-test',
+      '/carb-ovi-test',
+      '/motorhome-carb-test',
+    ]).has(pathCanon);
+    const TURNSTILE_HEAD_TAG = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
+    const FORM_GUARD_FIELDS =
+      '<input type="text" name="fax_number" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">' +
+      '<input type="hidden" name="_ncm_ts" value="">' +
+      '<input type="hidden" name="_ncm_tok" value="">' +
+      `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="auto" style="margin:12px 0"></div>`;
+    const FORM_GUARD_SCRIPT =
+      '<script>(function(){function s(f){var ts=String(Date.now());var a=f.querySelector(\'input[name="_ncm_ts"]\');var b=f.querySelector(\'input[name="_ncm_tok"]\');if(a)a.value=ts;if(b)b.value=btoa(ts+\':ncm26\');}document.querySelectorAll(\'form[action*="/api/contact"]\').forEach(function(f){s(f);f.addEventListener(\'reset\',function(){setTimeout(function(){s(f);if(window.turnstile&&typeof window.turnstile.reset===\'function\'){try{window.turnstile.reset();}catch(_){}}},50);});});})();</script>';
     // Blog posts: share row + follow callout (YouTube / Facebook / X) + per-post og:image.
     let headTags = BRANDING_TAGS;
     if (!force404 && assetRes.status === 200 && isBlogPostPath(canonicalPath(url.pathname))) {
@@ -518,11 +534,13 @@ export default {
           el.append(headTags, { html: true });
           el.append(schemaTag(url.toString()), { html: true });
           if (isContact) el.append(CONTACT_EDIT_CSS, { html: true });
+          if (isContactFormPage) el.append(TURNSTILE_HEAD_TAG, { html: true });
         },
       })
       .on('body', {
         element(el) {
           el.append(CF_WEB_ANALYTICS_BEACON, { html: true });
+          if (isContactFormPage) el.append(FORM_GUARD_SCRIPT, { html: true });
         },
       })
       .on('footer.site-footer .foot-bottom', {
@@ -533,6 +551,11 @@ export default {
       .on('body.contact-page #request', {
         element(el) {
           el.prepend(SERVICE_AREA_HTML, { html: true });
+        },
+      })
+      .on('form button[type="submit"]', {
+        element(el) {
+          if (isContactFormPage) el.before(FORM_GUARD_FIELDS, { html: true });
         },
       })
       .transform(assetRes);
