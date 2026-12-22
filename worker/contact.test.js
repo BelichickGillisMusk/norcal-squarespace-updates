@@ -195,26 +195,26 @@ function assertSafeIntake(ev, msg) {
     },
   }));
   assert(res.status === 200 && res.body.ok === true, 'primary success JSON still 200');
-  assert(tos.length === 1 && tos[0] === 'carb@norcalcarbmobile.com', `success must send only to carb@, got ${JSON.stringify(tos)}`);
-  assert(!tos.includes(FORM_TO_FALLBACK), 'fallback must not fire when primary succeeds');
+  assert(tos.length === 2 && tos[0] === 'carb@norcalcarbmobile.com' && tos[1] === FORM_TO_FALLBACK, `success must send to carb@ + fsu9913@ backup, got ${JSON.stringify(tos)}`);
   const ev = lastIntake();
-  assertSafeIntake(ev, 'json primary success');
-  assert(ev.outcome === 'success' && ev.send_path === 'primary', `json success log, got ${JSON.stringify(ev)}`);
+  assertSafeIntake(ev, 'json primary+backup success');
+  assert(ev.outcome === 'success' && ev.send_path === 'primary+backup', `json success log, got ${JSON.stringify(ev)}`);
 }
 
 {
   const kv = new Map();
-  let sent;
+  const sentAll = [];
   const res = await jsonRes(await handleContact(jsonRequest(valid), {
     LEADS: mockKv(kv),
     EMAIL: {
       async send(message) {
-        sent = message;
+        sentAll.push(message);
       },
     },
   }));
+  const sent = sentAll[0];
   assert(res.status === 200 && res.body.ok === true, 'happy path 200');
-  assert(sent && sent.to[0] === FORM_TO[0], 'email To is FORM_TO');
+  assert(sentAll.length === 2 && sent.to[0] === FORM_TO[0] && sentAll[1].to[0] === FORM_TO_FALLBACK, 'email To is FORM_TO + backup FORM_TO_FALLBACK');
   assert(sent.from.email === FORM_FROM.email, 'email From is website@norcalcarbmobile.com');
   assert(sent.replyTo === valid.email, 'replyTo from lead email');
   assert(sent.text.includes('Company: Donger Fleet LLC'), 'email body includes company');
@@ -311,7 +311,7 @@ function assertSafeIntake(ev, msg) {
     EMAIL: { async send() { sent = true; } },
   }));
   assert(res.status === 200 && res.body.ok === true, 'honeypot still 200');
-  assert(kv.size === 0 && sent === false, 'honeypot must not persist or email');
+  assert(sent === false && [...kv.keys()].every((k) => k.startsWith('spam:')), 'honeypot must not email and only log spam: key to KV');
 }
 
 {
@@ -428,11 +428,11 @@ function assertSafeIntake(ev, msg) {
   });
   assert(res.status === 303, `native success should 303, got ${res.status}`);
   assert(res.headers.get('Location') === NATIVE_REDIRECT.success, `native success Location, got ${res.headers.get('Location')}`);
-  assert(tos.length === 1 && tos[0] === 'carb@norcalcarbmobile.com', `native success sends only carb@, got ${JSON.stringify(tos)}`);
+  assert(tos.length === 2 && tos[0] === 'carb@norcalcarbmobile.com' && tos[1] === FORM_TO_FALLBACK, `native success sends carb@ + backup, got ${JSON.stringify(tos)}`);
   const ev = lastIntake();
   assertSafeIntake(ev, 'native success');
   assert(ev.outcome === 'success', `native success outcome, got ${ev.outcome}`);
-  assert(ev.send_path === 'primary', `native success send_path, got ${ev.send_path}`);
+  assert(ev.send_path === 'primary+backup', `native success send_path, got ${ev.send_path}`);
   assert(ev.referer === '/bay-area-mobile-carb', `native success referer, got ${ev.referer}`);
 }
 
@@ -498,6 +498,142 @@ function assertSafeIntake(ev, msg) {
   const ev = lastIntake();
   assertSafeIntake(ev, 'native fallback');
   assert(ev.outcome === 'success' && ev.send_path === 'fallback', `native fallback log, got ${JSON.stringify(ev)}`);
+}
+
+
+// --- Anti-spam defense-in-depth tests (Dec 22, 2026) ---
+{
+  const kv = new Map();
+  let sent = false;
+  const res = await jsonRes(await handleContact(jsonRequest({ ...valid, fax_number: '555-0199' }), {
+    LEADS: mockKv(kv),
+    EMAIL: { async send() { sent = true; } },
+  }));
+  assert(res.status === 200 && res.body.ok === true, 'fax_number honeypot silent 200');
+  assert(sent === false && [...kv.keys()].some((k) => k.startsWith('spam:')), 'fax_number honeypot logs spam: and sends zero email');
+}
+
+{
+  const kv = new Map();
+  let sent = false;
+  const robertBot = {
+    ...valid,
+    name: 'Roberttraup',
+    company: 'google',
+    phone: '115437541',
+    email: 'axiyozoloci051@gmail.com',
+    location: 'Poland',
+    trucks: '826',
+    preferred_date: '1982-05-03',
+    message: 'Hola, volia saber el seu preu.',
+  };
+  const res = await jsonRes(await handleContact(jsonRequest(robertBot), {
+    LEADS: mockKv(kv),
+    EMAIL: { async send() { sent = true; } },
+  }));
+  assert(res.status === 200 && res.body.ok === true, 'Roberttraup bot silent 200');
+  assert(sent === false && [...kv.keys()].some((k) => k.startsWith('spam:')), 'Roberttraup bot blocked with zero email');
+}
+
+{
+  const kv = new Map();
+  let sent = false;
+  const seoBot = {
+    ...valid,
+    name: 'Alex Agency',
+    company: 'RankBoost Digital',
+    location: 'Sacramento',
+    preferred_date: '2026-12-23',
+    message: 'Hi, I noticed your website! We offer SEO audit, backlinks, and web design to get you on the first page of Google.',
+  };
+  const res = await jsonRes(await handleContact(jsonRequest(seoBot), {
+    LEADS: mockKv(kv),
+    EMAIL: { async send() { sent = true; } },
+  }));
+  assert(res.status === 200 && res.body.ok === true, 'SEO pitch silent 200');
+  assert(sent === false && [...kv.keys()].some((k) => k.startsWith('spam:')), 'SEO pitch blocked with zero email');
+}
+
+{
+  const kv = new Map();
+  let sent = false;
+  const urlBot = {
+    ...valid,
+    name: 'StephenDit',
+    company: 'google',
+    location: 'Canada',
+    preferred_date: '2026-12-23',
+    message: 'READ THE NEWS AND ANCHOR BELIEFS IN $50,000,000 PER MONTH https://short.interloop.ro/ZMrYL',
+  };
+  const res = await jsonRes(await handleContact(jsonRequest(urlBot), {
+    LEADS: mockKv(kv),
+    EMAIL: { async send() { sent = true; } },
+  }));
+  assert(res.status === 200 && res.body.ok === true, 'URL spam silent 200');
+  assert(sent === false && [...kv.keys()].some((k) => k.startsWith('spam:')), 'URL spam blocked with zero email');
+}
+
+{
+  // Real Canadian/out-of-state truck entering California needing Clean Truck Check MUST NOT be blocked!
+  const tos = [];
+  const realCanadaTruck = {
+    ...valid,
+    name: 'Mike Trucking',
+    company: 'North Star Freight',
+    location: 'Canada',
+    preferred_date: '2026-12-28',
+    message: 'We have 3 diesel semis entering California next week and need Clean Truck Check OBD tests.',
+  };
+  const res = await jsonRes(await handleContact(jsonRequest(realCanadaTruck), {
+    EMAIL: { async send(m) { tos.push(...m.to); } },
+  }));
+  assert(res.status === 200 && res.body.ok === true, 'real CARB lead from Canada passes');
+  assert(tos.length === 2, 'real CARB lead sends to both carb@ and fsu9913@');
+}
+
+{
+  // Timing check: too fast (<2.5s) rejected with 422
+  const ts = String(Date.now() - 500);
+  const tok = btoa(ts + ':ncm26');
+  let sent = false;
+  const res = await jsonRes(await handleContact(jsonRequest({ ...valid, _ncm_ts: ts, _ncm_tok: tok }), {
+    EMAIL: { async send() { sent = true; } },
+  }));
+  assert(res.status === 422 && sent === false, 'sub-2.5s submission rejected with 422 and zero email');
+}
+
+{
+  // Turnstile required when TURNSTILE_SECRET_KEY is bound
+  const ts = String(Date.now() - 5000);
+  const tok = btoa(ts + ':ncm26');
+  let sent = false;
+  const res = await jsonRes(await handleContact(jsonRequest({ ...valid, _ncm_ts: ts, _ncm_tok: tok }), {
+    TURNSTILE_SECRET_KEY: 'test-secret',
+    EMAIL: { async send() { sent = true; } },
+  }));
+  assert(res.status === 422 && sent === false, 'missing Turnstile token rejected when secret is bound');
+}
+
+{
+  // Per-IP rate limiting (5 per 10 min, 6th gets 429)
+  const store = new Map();
+  const rlKv = {
+    async get(k) { return store.has(k) ? store.get(k) : null; },
+    async put(k, v) { store.set(k, v); },
+  };
+  for (let i = 0; i < 5; i++) {
+    const r = await jsonRes(await handleContact(jsonRequest(valid, { 'cf-connecting-ip': '198.51.100.77' }), {
+      LEADS: rlKv,
+      EMAIL: emailOk(),
+    }));
+    assert(r.status === 200, `rate limit req ${i + 1} should pass`);
+  }
+  let sent6 = false;
+  const r6 = await jsonRes(await handleContact(jsonRequest(valid, { 'cf-connecting-ip': '198.51.100.77' }), {
+    LEADS: rlKv,
+    EMAIL: { async send() { sent6 = true; } },
+  }));
+  assert(r6.status === 429 && sent6 === false, '6th request from same IP rate-limited with 429 and zero email');
 }
 
 console.error = origError;
