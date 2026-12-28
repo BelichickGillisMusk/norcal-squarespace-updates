@@ -1,8 +1,8 @@
-## 2026-12-28 — Hayward owner-operator Clean Truck Check blog post (PR only)
+## 2026-12-27 — Hayward owner-operator Clean Truck Check blog post (PR only)
 
-**DO NOT MERGE before Mon Dec 28, 2026, 10:00 AM PT. Do not wrangler deploy. Do not enable auto-merge.**
+**Owner-approved test publish tonight (Dec 27, 2026 PT).** Do not wrangler deploy from this agent. Owner merges #262. San Jose #263 stays unmerged until Jan 12, 2027.
 
-- New post at `/blog/owner-operator-clean-truck-check-near-me-hayward`. Publication date is Dec 28, 2026 (not the older draft `date` of 2026-10-04). Canary: `single-cab compliance lap`.
+- New post at `/blog/owner-operator-clean-truck-check-near-me-hayward`. Publication date is Dec 27, 2026 (not the older draft `date` of 2026-10-04, and not the original Dec 28 slot). Canary: `single-cab compliance lap`.
 - Photos: `norcal-field-stop-black-ford-dump-yard.jpg`, `norcal-field-stop-obd-laptop-cab.jpg`, `norcal-field-stop-white-ford-dump-dirt-yard.jpg`. Captions are field-stop only (none captioned as Hayward).
 - Phone stays `(916) 890-4427`. No Bryan/Gillis names. Article copy kept as written; FAQPage JSON-LD is built from the visible Q&amp;A.
 - Standard `ncm-3link` chrome adds `https://carbcleantruckcheck.app` (the draft body did not include that URL). In-body also links `/contact` and `/clean-truck-check-hayward`.
