@@ -1,3 +1,13 @@
+## 2026-12-28 — San Jose yard Clean Truck Check blog post (PR only)
+
+**DO NOT MERGE before Tue Jan 12, 2027, 10:00 AM PT. Do not wrangler deploy. Do not enable auto-merge.**
+
+- New post at `/blog/san-jose-clean-truck-check-at-your-yard`. Publication date is Jan 12, 2027. Canary: `South Bay gate-to-gate test loop`.
+- Photos: `norcal-field-stop-obd-snap-tool-cab.jpg`, `norcal-field-stop-black-ford-dump-yard.jpg`. Captions are field-stop only (none captioned as San Jose or Oakley).
+- Phone stays `(916) 890-4427`. No Bryan/Gillis names. Header metadata is used for title/description only, not rendered as visible copy. FAQPage JSON-LD is built from the visible Q&amp;A.
+- Standard `ncm-3link` chrome adds `https://carbcleantruckcheck.app` (the draft body did not include that URL). In-body also links `/contact` and `/carb-test-near-me-san-jose`.
+- Sitemap + `site/blog.html` + `site/blog/index.html` cards. `POST_LANDERS` maps the slug to `/carb-test-near-me-san-jose`.
+
 ## 2026-11-30 — Rancho Cordova photo compress (PR only, Dec 1 bundle with #249)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.** Ships in the Dec 1 bundle with PR #249.

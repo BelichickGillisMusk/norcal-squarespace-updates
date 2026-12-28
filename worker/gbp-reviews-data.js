@@ -41,6 +41,10 @@ export const BLOG_AREA = {
     "path": "/carb-test-near-me-san-francisco",
     "label": "San Francisco mobile CARB testing"
   },
+  "/blog/san-jose-clean-truck-check-at-your-yard": {
+    "path": "/carb-test-near-me-san-jose",
+    "label": "San Jose mobile CARB testing"
+  },
   "/clean-truck-check-blog/butte-county-carb-clean-truck-check-supporting-loggersorchards-agriculture-and-local-fleets-not-just-in-chico": {
     "path": "/butte-county-carb-testing",
     "label": "Butte County mobile CARB testing"
@@ -262,6 +266,16 @@ export const AREA_BLOGS = {
       "title": "How NorCal CARB Mobile Keeps a Rancho Cordova Concrete Company Moving Strong"
     }
   ],
+  "/carb-test-near-me-san-jose": [
+    {
+      "path": "/blog/san-jose-clean-truck-check-at-your-yard",
+      "title": "San Jose Clean Truck Check at Your Yard"
+    },
+    {
+      "path": "/clean-truck-check-blog/keeping-the-bubbles-flowing-welcoming-carbonic-service-to-the-family",
+      "title": "Keeping the Bubbles Flowing: Welcoming a San Jose Beverage-Gas Company"
+    }
+  ],
   "/butte-county-carb-testing": [
     {
       "path": "/clean-truck-check-blog/butte-county-carb-clean-truck-check-supporting-loggersorchards-agriculture-and-local-fleets-not-just-in-chico",
@@ -320,12 +334,6 @@ export const AREA_BLOGS = {
     {
       "path": "/clean-truck-check-blog/keeping-sm-transport-rolling-how-norcal-carb-mobile-powers-on-time-deliveries",
       "title": "Keeping a Tracy Carrier Rolling: How NorCal CARB Mobile Powers On-Time Deliveries"
-    }
-  ],
-  "/carb-test-near-me-san-jose": [
-    {
-      "path": "/clean-truck-check-blog/keeping-the-bubbles-flowing-welcoming-carbonic-service-to-the-family",
-      "title": "Keeping the Bubbles Flowing: Welcoming a San Jose Beverage-Gas Company"
     }
   ],
   "/napa-sonoma-carb-testing": [
