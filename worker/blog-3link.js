@@ -36,6 +36,7 @@ export const POST_LANDERS = {
   'ovi-smoke-opacity-test-sacramento': { path: '/sacramento-carb-testing', label: 'Sacramento mobile CARB testing' },
   'ovi-smoke-test-rancho-cordova': { path: '/carb-test-near-me-rancho-cordova', label: 'Rancho Cordova mobile CARB testing' },
   'san-francisco-clean-truck-check-without-leaving-the-yard': { path: '/carb-test-near-me-san-francisco', label: 'San Francisco mobile CARB testing' },
+  'san-jose-clean-truck-check-at-your-yard': { path: '/carb-test-near-me-san-jose', label: 'San Jose mobile CARB testing' },
   'when-is-my-clean-truck-check-due': { path: '/services', label: 'Clean Truck Check services' },
   'which-trucks-dont-need-clean-truck-check': { path: '/services', label: 'Clean Truck Check services' },
 
