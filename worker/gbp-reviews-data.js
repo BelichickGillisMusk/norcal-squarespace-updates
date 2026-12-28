@@ -37,6 +37,10 @@ export const BLOG_AREA = {
     "path": "/carb-test-near-me-rancho-cordova",
     "label": "Rancho Cordova mobile CARB testing"
   },
+  "/blog/owner-operator-clean-truck-check-near-me-hayward": {
+    "path": "/clean-truck-check-hayward",
+    "label": "Hayward Clean Truck Check"
+  },
   "/blog/san-francisco-clean-truck-check-without-leaving-the-yard": {
     "path": "/carb-test-near-me-san-francisco",
     "label": "San Francisco mobile CARB testing"
@@ -262,6 +266,16 @@ export const AREA_BLOGS = {
       "title": "How NorCal CARB Mobile Keeps a Rancho Cordova Concrete Company Moving Strong"
     }
   ],
+  "/clean-truck-check-hayward": [
+    {
+      "path": "/blog/owner-operator-clean-truck-check-near-me-hayward",
+      "title": "Clean Truck Check for Hayward Owner-Operators: One Truck, One Visit"
+    },
+    {
+      "path": "/clean-truck-check-blog/clean-truck-check-hayward-union-city-fremont-newark",
+      "title": "Clean Truck Check- Hayward, Union City, Fremont, Newark"
+    }
+  ],
   "/butte-county-carb-testing": [
     {
       "path": "/clean-truck-check-blog/butte-county-carb-clean-truck-check-supporting-loggersorchards-agriculture-and-local-fleets-not-just-in-chico",
@@ -294,12 +308,6 @@ export const AREA_BLOGS = {
     {
       "path": "/clean-truck-check-blog/keep-rolling-norcal-carb-mobile-services-construction-and-tree-companies-across-northern-california",
       "title": "Stay Compliant and Keep Rolling: NorCal CARB Mobile Services Construction and Tree Companies Across Northern California"
-    }
-  ],
-  "/clean-truck-check-hayward": [
-    {
-      "path": "/clean-truck-check-blog/clean-truck-check-hayward-union-city-fremont-newark",
-      "title": "Clean Truck Check- Hayward, Union City, Fremont, Newark"
     }
   ],
   "/carb-test-stockton": [
