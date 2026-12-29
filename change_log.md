@@ -1,3 +1,12 @@
+## 2026-12-30 — Bay Area hub rewrite /bay-area-mobile-carb (PR only)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** IT merges on a separate day from the Lodi/Stockton/facts price-wording PR. No 301s. `/carb-test-bay-area` and `/carb-test-near-me` are not edited.
+
+- Rewrote `site/bay-area-mobile-carb.html` main copy (title, meta, H1, top answer, body, FAQ, internal + blog links, field-stop photos). Header, footer, nav, styles, Google map/reviews block, and Baxter the Bay Tester stay.
+- FAQPage JSON-LD is built from the visible Q/A word for word. Canary is `Richmond-to-Novato bridge-day loop`. Old canary `I-880 yard-row test lap` is removed.
+- Sitemap lastmod for `/bay-area-mobile-carb` set to 2026-12-30.
+- Phone stays `(916) 890-4427`. Clean Truck Check spelled out. No owner names.
+
 ## 2026-12-27 — Hayward owner-operator Clean Truck Check blog post (PR only)
 
 **Owner-approved test publish tonight (Dec 27, 2026 PT).** Do not wrangler deploy from this agent. Owner merges #262. San Jose #263 stays unmerged until Jan 12, 2027.
