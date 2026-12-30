@@ -7,6 +7,15 @@
 - Sitemap lastmod for `/bay-area-mobile-carb` set to 2026-12-30.
 - Phone stays `(916) 890-4427`. Clean Truck Check spelled out. No owner names.
 
+## 2026-12-30 — Remove 2026 price end-date wording (Lodi, Stockton, facts)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** IT merges on a separate day from the Bay Area hub rewrite.
+
+- `/clean-truck-check-lodi`: meta description, pricing-card heading/text, corridor services intro, and footer price line no longer say “through 2026”, “end of 2026”, or “December 31, 2026”. Prices now read OBD $75 per truck, OVI $199, motorhome $99 OBD / $229 OVI, with 3+ trucks calling for fleet rates.
+- `/stockton-clean-truck-check`: pricing-card text, services intro, and footer price line. Meta description was already clean and was not changed.
+- `/clean-truck-check-facts`: footer price line only.
+- Phone stays `(916) 890-4427`. Blog frequency copy (“through 2026” on `/blog/when-is-my-clean-truck-check-due`) is not a price line and was not touched.
+
 ## 2026-12-27 — Hayward owner-operator Clean Truck Check blog post (PR only)
 
 **Owner-approved test publish tonight (Dec 27, 2026 PT).** Do not wrangler deploy from this agent. Owner merges #262. San Jose #263 stays unmerged until Jan 12, 2027.
