@@ -1,3 +1,12 @@
+## 2027-01-05 — Refocus /carb-test-bay-area and /carb-test-near-me (DO NOT MERGE before Jan 5, 2027 10:00 AM PT)
+
+**PR only — do not merge from this agent. Do not wrangler deploy.** Hold until January 5, 2027, 10:00 AM PT. Do not bundle with #263, #264, or #265.
+
+- `/carb-test-bay-area` is the Highway 101 corridor page (Novato, Marin, San Francisco, Peninsula, San Jose). URL kept; no 301. Bridget mascot kept. Canary: `Marin off-bridge morning yard check`. Old canary `Novato-to-San Jose 101 yard run` removed.
+- `/carb-test-near-me` is the statewide “near me” coverage-check page. URL kept; no 301. “Updated January 5, 2027”. Canary: `parking-spot and key-count booking check`. Old canary `in-place NorCal yard stop` removed. Out-of-area landers stay as a plain link list next to `/areas`.
+- Inbound anchors on main that said “CARB test across the Bay Area” now say “Highway 101 mobile Clean Truck Check”. The same two anchors in open PR #265 (`site/bay-area-mobile-carb.html`) are a follow-up after that hub merges.
+- Sitemap lastmod for both URLs is 2027-01-05. Phone stays `(916) 890-4427`. Clean Truck Check spelled out. No owner names.
+
 ## 2026-12-30 — Remove 2026 price end-date wording (Lodi, Stockton, facts)
 
 **PR only — do not merge from this agent. Do not wrangler deploy.** IT merges on a separate day from the Bay Area hub rewrite.
