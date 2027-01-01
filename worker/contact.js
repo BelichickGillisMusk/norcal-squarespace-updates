@@ -327,15 +327,20 @@ export function detectSpamContent(lead) {
   return { spam: false };
 }
 
+function serviceWithoutPrice(value) {
+  return String(value || '').replace(/\s*\(\s*\$\s*\d[\d,]*(?:\.\d{2})?\s*\)|\s*\$\s*\d[\d,]*(?:\.\d{2})?/g, '').trim();
+}
+
 function buildMessage(lead) {
   const rows = [
     ['Name', lead.name],
     ['Company', lead.company],
     ['Phone', lead.phone],
     ['Email', lead.email],
+    ['Street address', lead.streetAddress],
     ['City / site', lead.city],
     ['Truck count', lead.trucks],
-    ['Test type', lead.service],
+    ['Test type', serviceWithoutPrice(lead.service)],
     ['Preferred date', lead.preferredDate],
     ['Details', lead.message],
     ['Terms accepted', 'Yes — version ' + lead.termsVersion],
@@ -441,6 +446,33 @@ export async function handleContact(request, env, EmailMessageCtor) {
     });
   }
 
+  const streetAddress = typeof data.street_address === 'string'
+    ? data.street_address.replace(/[\r\n]+/g, ' ').trim().slice(0, 300)
+    : '';
+  if (!streetAddress) {
+    const message = 'Please enter the street address where we should test.';
+    if (!wantsJson(request)) {
+      logContactIntake({ outcome: 'validation_failed', referer: refererPath(request), sendPath: 'none' });
+      const back = ['/contact', '/motorhome-carb-test', '/carb-obd-test', '/carb-ovi-test', '/pt40-carb-remote-near-me']
+        .find((p) => p === refererPath(request)) || '/contact';
+      return new Response(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Street address required — NorCal CARB Mobile</title></head>' +
+        '<body style="font-family:Arial,sans-serif;padding:24px"><h1>Street address required</h1>' +
+        '<p>' + message + ' Your request was not sent.</p>' +
+        '<p><a href="' + back + '">Return to the form</a> or call <a href="tel:+19168904427">(916) 890-4427</a>.</p></body></html>',
+        { status: 422, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
+      );
+    }
+    return finish(request, {
+      ok: false,
+      message,
+      status: 422,
+      nativeLocation: NATIVE_REDIRECT.error,
+      outcome: 'validation_failed',
+      sendPath: 'none',
+    });
+  }
+
   // Layer 3: Form-load timing & JS token (_ncm_ts + _ncm_tok).
   const timingRequired = Boolean(env && env.TURNSTILE_SECRET_KEY);
   const timing = checkFormTiming(data, timingRequired);
@@ -488,9 +520,10 @@ export async function handleContact(request, env, EmailMessageCtor) {
     phone,
     email,
     company: field('company', 200),
+    streetAddress,
     city: field('location', 200) || field('city', 200) || field('site_location', 200),
     trucks: field('trucks', 10),
-    service: field('service', 100) || field('test_type', 100),
+    service: serviceWithoutPrice(field('service', 100) || field('test_type', 100)),
     preferredDate: field('preferred_date', 40) || field('date', 40),
     message: field('message', 5000),
     termsVersion: field('terms_version', 40) || CURRENT_TERMS_VERSION,
@@ -512,7 +545,11 @@ export async function handleContact(request, env, EmailMessageCtor) {
 
   let stored = false;
   try {
-    stored = await persistLead(env, request, lead, data);
+    const storedFields = { ...data, street_address: streetAddress };
+    for (const k of ['service', 'test_type']) {
+      if (typeof storedFields[k] === 'string') storedFields[k] = serviceWithoutPrice(storedFields[k]);
+    }
+    stored = await persistLead(env, request, lead, storedFields);
   } catch (err) {
     console.error('contact persist failed', err && err.code);
   }
