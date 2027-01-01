@@ -17,6 +17,7 @@ const valid = {
   phone: '555-0100',
   email: 'preview@example.com',
   terms_accepted: 'yes',
+  street_address: '123 Test St',
   location: 'Oakland yard',
 };
 

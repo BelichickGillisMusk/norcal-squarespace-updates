@@ -60,6 +60,7 @@ const valid = {
   phone: '916 835-5127',
   email: 'driver@example.com',
   company: 'Donger Fleet LLC',
+  street_address: '123 Test St',
   location: 'RV, Petaluma KOA',
   terms_accepted: 'yes',
   message: 'Need a test Friday',
@@ -259,6 +260,7 @@ function assertSafeIntake(ev, msg) {
 {
   const res = await jsonRes(await handleContact(jsonRequest({
     name: 'Email Only',
+    street_address: '123 Test St',
     email: 'preview@example.com',
     terms_accepted: 'yes',
     location: 'Oakland yard',
@@ -634,6 +636,61 @@ function assertSafeIntake(ev, msg) {
     EMAIL: { async send() { sent6 = true; } },
   }));
   assert(r6.status === 429 && sent6 === false, '6th request from same IP rate-limited with 429 and zero email');
+}
+
+{
+  for (const address of [undefined, '', '   ', '\r\n']) {
+    for (const make of [jsonRequest, formRequest]) {
+      const store = new Map();
+      let sent = false;
+      const res = await handleContact(make({ ...valid, street_address: address }), {
+        LEADS: mockKv(store),
+        EMAIL: { async send() { sent = true; } },
+      });
+      const body = await res.text();
+      assert(res.status === 422 && body.includes('Please enter the street address'), 'blank street address rejected with a clear error');
+      assert(!sent, 'blank street address sends no email');
+      assert([...store.keys()].every((k) => k.startsWith('ratelimit:')), 'blank street address stores no lead');
+    }
+  }
+
+  const services = [
+    ['OBD', 'OBD ($75)'],
+    ['Mobile OVI', 'Mobile OVI ($199)'],
+    ['OVI', 'OVI ($199)'],
+    ['Motorhome OBD', 'Motorhome OBD ($99)'],
+    ['Motorhome OVI', 'Motorhome OVI ($229)'],
+    ['Motorhome - determine OBD or OVI', 'Motorhome - determine OBD ($99) or OVI ($229)'],
+  ];
+  for (const pair of services) {
+    for (const service of pair) {
+      const store = new Map();
+      const sent = [];
+      const res = await jsonRes(await handleContact(jsonRequest({ ...valid, street_address: '  123 Test St <Unit 2> & Yard  ', service }), {
+        LEADS: mockKv(store),
+        EMAIL: { async send(message) { sent.push(message); } },
+      }));
+      assert(res.status === 200 && !JSON.stringify(res.body).includes('$'), 'price-free confirmation');
+      const records = [...store.entries()].filter(([k]) => /^\d+-/.test(k)).map(([, v]) => JSON.parse(v));
+      const rec = records[0];
+      assert(rec && rec.streetAddress === '123 Test St <Unit 2> & Yard', 'stored street address');
+      assert(rec && rec.fields.street_address === rec.streetAddress && rec.city === valid.location, 'stored fields keep address and city');
+      assert(rec && rec.service === pair[0] && rec.fields.service === pair[0], 'stored service has no price');
+      assert(sent.length === 2 && sent.every((m) =>
+        m.text.includes('Street address: 123 Test St <Unit 2> & Yard') &&
+        m.html.includes('123 Test St &lt;Unit 2&gt; &amp; Yard') &&
+        m.text.includes('Test type: ' + pair[0]) &&
+        !m.text.includes('$') && !m.html.includes('$') && !m.subject.includes('$')), 'both emails include address and no prices');
+    }
+  }
+
+  for (const page of ['contact', 'motorhome-carb-test', 'carb-obd-test', 'carb-ovi-test', 'pt40-carb-remote-near-me']) {
+    const html = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'site', page + '.html'), 'utf8');
+    const form = html.match(/<form\b[\s\S]*?<\/form>/)[0];
+    const input = form.match(/<input\b[^>]*\bname="street_address"[^>]*>/);
+    assert(input && /\srequired\b/.test(input[0]) && input[0].includes('autocomplete="street-address"'), page + ' requires street address');
+    assert(!form.includes('$'), page + ' form has no prices');
+  }
 }
 
 console.error = origError;
