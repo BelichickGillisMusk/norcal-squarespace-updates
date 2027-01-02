@@ -1,5 +1,7 @@
 name: Copilot Setup Steps
 
+# Copilot coding agent only uses this file from the default branch.
+# Triggers on this path so a PR can prove the setup before merge.
 on:
   workflow_dispatch:
   push:
@@ -10,6 +12,7 @@ on:
       - .github/workflows/copilot-setup-steps.yml
 
 jobs:
+  # Job name is required: Copilot ignores any other job in this file.
   copilot-setup-steps:
     runs-on: ubuntu-latest
     permissions:
@@ -19,9 +22,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Validate Copilot API reachability
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Same no-deploy checks as .github/workflows/ci-test-only.yml
+      - name: Contact form handler tests
+        run: node worker/contact.test.js
+
+      - name: Site lock validate
+        run: node scripts/site-lock/validate.mjs
+
+      # Last, warn-only. A failed setup step makes Copilot skip the rest
+      # (Node/tests would never run if this stayed a hard fail).
+      - name: Copilot API reachability (warn only)
+        continue-on-error: true
         run: |
           set -euo pipefail
+          failed=0
           for host in \
             api.individual.githubcopilot.com \
             api.business.githubcopilot.com \
@@ -30,16 +49,20 @@ jobs:
               code="000"
             fi
             if [ "$code" = "000" ]; then
-              echo "::error::Unable to reach ${host}. Check runner/firewall outbound allowlist."
-              exit 1
+              echo "::warning::Unable to reach ${host}. Check runner/firewall outbound allowlist."
+              failed=1
+              continue
             fi
             if [ "$code" = "403" ]; then
-              echo "::error::${host} returned HTTP 403. Verify Copilot/Claude access and Terms of Service acceptance."
-              exit 1
+              echo "::warning::${host} returned HTTP 403. Verify Copilot/Claude access and Terms of Service acceptance."
+              failed=1
+              continue
             fi
             if [[ "$code" =~ ^[0-9]{3}$ ]] && [ "$code" -ge 500 ] && [ "$code" -lt 600 ]; then
-              echo "::error::${host} returned HTTP ${code}. Copilot API is unavailable."
-              exit 1
+              echo "::warning::${host} returned HTTP ${code}. Copilot API is unavailable."
+              failed=1
+              continue
             fi
             echo "${host} reachable (HTTP ${code})."
           done
+          exit "$failed"
